@@ -1,0 +1,184 @@
+/* ============================================================
+   TOKENS
+   Two anchors generate the whole palette (the animejs.com trick):
+   --ink and --surface. Overriding them on a scope re-themes it.
+   ============================================================ */
+
+:root {
+  /* anchors — dark world */
+  --ink: #f1f4ec;
+  --ink-floor: #0a0c0a;
+  --surface: #0d100e;
+
+  --ground-deep: #070908;
+  --ground-dark: #151916;
+
+  /* brand */
+  --lime: #c9ff3f;
+  --green: #5fce3c;
+  --red: #ff4b4b;
+  --silver: #b8bfb6;
+  --cyan: #3fe6d0;
+
+  /* type */
+  --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(3.25rem, 8.4vw, 7.5rem);
+  --text-xxxxl: clamp(2.75rem, 6vw, 5rem);
+  --text-xxxl: clamp(2.25rem, 4.6vw, 4rem);
+  --text-xxl: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-xl: clamp(1.35rem, 2vw, 1.75rem);
+  --text-l: clamp(1.15rem, 1.5vw, 1.375rem);
+  --text-m: 1.0625rem;
+  --text-s: 1rem;
+  --text-xs: 0.875rem;
+  --text-xxs: 0.75rem;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* layout */
+  --width-xxl: 60rem;
+  --width-xl: 50rem;
+  --width-l: 40rem;
+  --width-m: 30rem;
+  --width-s: 20rem;
+  --page-gutter: var(--space-4);
+  --content-gutter: var(--space-4);
+  --max-page: 1500px;
+
+  /* radii */
+  --br-xs: 0.125rem;
+  --br-s: 0.25rem;
+  --br-m: 0.5rem;
+  --br-l: 0.875rem;
+  --br-xl: 1.25rem;
+
+  /* ui */
+  --ui-height: 3rem;
+  --ui-compact: 2rem;
+  --header-height: 4.5rem;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-out: 0.14s;
+  --duration-in: 0s;
+
+  /* generated foreground / background ramps */
+  --fg-1: color-mix(in oklab, var(--ink-floor) 0%, var(--ink));
+  --fg-2: color-mix(in oklab, var(--ink-floor) 16%, var(--ink));
+  --fg-3: color-mix(in oklab, var(--ink-floor) 32%, var(--ink));
+  --fg-4: color-mix(in oklab, var(--ink-floor) 50%, var(--ink));
+  --fg-5: color-mix(in oklab, var(--ink-floor) 72%, var(--ink));
+  --fg-6: color-mix(in oklab, var(--ink-floor) 84%, var(--ink));
+  --fg-7: color-mix(in oklab, var(--ink-floor) 92%, var(--ink));
+  --fg-8: color-mix(in oklab, var(--ink-floor) 100%, var(--ink));
+
+  --bg-1: color-mix(in oklab, var(--ink) 22%, var(--surface));
+  --bg-2: color-mix(in oklab, var(--ink) 18%, var(--surface));
+  --bg-3: color-mix(in oklab, var(--ink) 15%, var(--surface));
+  --bg-4: color-mix(in oklab, var(--ink) 11%, var(--surface));
+  --bg-5: color-mix(in oklab, var(--ink) 8%, var(--surface));
+  --bg-6: color-mix(in oklab, var(--ink) 5%, var(--surface));
+  --bg-7: color-mix(in oklab, var(--ink) 2.5%, var(--surface));
+  --bg-8: var(--surface);
+
+  --ground: var(--surface);
+}
+
+/* light world — same formulas, two anchors swapped */
+.theme-light {
+  --ink: #11140e;
+  --ink-floor: #f2f3ec;
+  --surface: #e6e8e0;
+  --ground-deep: #d7dacf;
+  --ground-dark: #eef0e8;
+}
+
+/* Re-declare the ramps inside the light scope so they resolve there. */
+:root,
+.theme-light {
+  --fg-1: color-mix(in oklab, var(--ink-floor) 0%, var(--ink));
+  --fg-2: color-mix(in oklab, var(--ink-floor) 16%, var(--ink));
+  --fg-3: color-mix(in oklab, var(--ink-floor) 32%, var(--ink));
+  --fg-4: color-mix(in oklab, var(--ink-floor) 50%, var(--ink));
+  --fg-5: color-mix(in oklab, var(--ink-floor) 72%, var(--ink));
+  --fg-6: color-mix(in oklab, var(--ink-floor) 84%, var(--ink));
+  --fg-7: color-mix(in oklab, var(--ink-floor) 92%, var(--ink));
+  --fg-8: color-mix(in oklab, var(--ink-floor) 100%, var(--ink));
+
+  --bg-1: color-mix(in oklab, var(--ink) 22%, var(--surface));
+  --bg-2: color-mix(in oklab, var(--ink) 18%, var(--surface));
+  --bg-3: color-mix(in oklab, var(--ink) 15%, var(--surface));
+  --bg-4: color-mix(in oklab, var(--ink) 11%, var(--surface));
+  --bg-5: color-mix(in oklab, var(--ink) 8%, var(--surface));
+  --bg-6: color-mix(in oklab, var(--ink) 5%, var(--surface));
+  --bg-7: color-mix(in oklab, var(--ink) 2.5%, var(--surface));
+  --bg-8: var(--surface);
+  --ground: var(--surface);
+}
+
+/* accent scopes — components read --c1…--c8 only */
+.color-lime   { --c1: var(--lime); }
+.color-green  { --c1: var(--green); }
+.color-red    { --c1: var(--red); }
+.color-silver { --c1: var(--silver); }
+.color-cyan   { --c1: var(--cyan); }
+
+.color-lime,
+.color-green,
+.color-red,
+.color-silver,
+.color-cyan {
+  --c2: color-mix(in oklab, var(--c1) 82%, var(--surface));
+  --c3: color-mix(in oklab, var(--c1) 64%, var(--surface));
+  --c4: color-mix(in oklab, var(--c1) 46%, var(--surface));
+  --c5: color-mix(in oklab, var(--c1) 32%, var(--surface));
+  --c6: color-mix(in oklab, var(--c1) 18%, var(--surface));
+  --c7: color-mix(in oklab, var(--c1) 9%, var(--surface));
+  --c8: color-mix(in oklab, var(--c1) 4%, var(--surface));
+}
+
+@media (min-width: 700px) {
+  :root {
+    --page-gutter: var(--space-5);
+    --content-gutter: var(--space-6);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-height: 5rem;
+    --page-gutter: var(--space-6);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --content-gutter: var(--space-16);
+    --page-gutter: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-out: 0.001s;
+    --duration-in: 0.001s;
+  }
+}

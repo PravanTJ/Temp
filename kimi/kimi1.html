@@ -1,0 +1,3095 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a08" />
+  <meta
+    name="description"
+    content="Ninja H2R — an independent, interactive exploration of supercharged performance."
+  />
+  <title>Ninja H2R — Beyond Reason</title>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --black: #080a08;
+      --black-2: #0e110e;
+      --panel: #141814;
+      --white: #eef1e9;
+      --paper: #e9ede4;
+      --muted: #8d9588;
+      --green: #8dff20;
+      --green-dark: #62c900;
+      --line: rgba(238, 241, 233, 0.14);
+      --dark-line: rgba(8, 10, 8, 0.15);
+      --display: "Barlow Condensed", sans-serif;
+      --body: "Manrope", sans-serif;
+      --mono: "DM Mono", monospace;
+      --pad: clamp(20px, 4vw, 68px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--black);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--white);
+      background: var(--black);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-loading,
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      color: var(--black);
+      background: var(--green);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    img,
+    svg,
+    canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    a,
+    input {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 5px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 3000;
+      padding: 12px 18px;
+      color: var(--black);
+      background: var(--green);
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .container {
+      width: min(100%, 1600px);
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .page-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2500;
+      width: 100%;
+      height: 2px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 2400;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .no-js .preloader {
+      display: none;
+    }
+
+    .preloader::before {
+      position: absolute;
+      width: 70vw;
+      height: 70vw;
+      border-radius: 50%;
+      content: "";
+      background: radial-gradient(circle, rgba(141,255,32,.09), transparent 64%);
+    }
+
+    .preloader__content {
+      position: relative;
+      width: min(680px, 82vw);
+    }
+
+    .preloader__top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .preloader__mark {
+      font-family: var(--display);
+      font-size: clamp(5rem, 13vw, 9rem);
+      font-weight: 800;
+      font-style: italic;
+      line-height: .7;
+      letter-spacing: -.06em;
+    }
+
+    .preloader__number {
+      color: var(--green);
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: .8;
+    }
+
+    .preloader__track {
+      height: 2px;
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .preloader__bar {
+      width: 100%;
+      height: 100%;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .preloader__bottom {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      color: var(--muted);
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 86px;
+      padding: 14px var(--pad);
+      border-bottom: 1px solid transparent;
+      transition: min-height .35s, background .35s, border-color .35s;
+    }
+
+    .site-nav.scrolled {
+      min-height: 70px;
+      border-color: var(--line);
+      background: rgba(8,10,8,.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      justify-self: start;
+    }
+
+    .brand__icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--black);
+      background: var(--green);
+      font-family: var(--display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-style: italic;
+      clip-path: polygon(15% 0,100% 0,85% 100%,0 100%);
+    }
+
+    .brand__name {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: .85;
+      letter-spacing: .03em;
+    }
+
+    .brand__name small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .48rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(22px, 3vw, 48px);
+      align-items: center;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 10px;
+      color: #b8beb3;
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: 3px;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-self: end;
+    }
+
+    .sound-toggle,
+    .menu-toggle {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+    }
+
+    .sound-toggle {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 30px;
+    }
+
+    .sound-bars {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      height: 12px;
+    }
+
+    .sound-bars i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: var(--muted);
+    }
+
+    .sound-toggle[aria-pressed="true"] .sound-bars i {
+      background: var(--green);
+      animation: soundBar .65s ease-in-out infinite alternate;
+    }
+
+    .sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(2) {
+      animation-delay: -.35s;
+    }
+
+    .sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(3) {
+      animation-delay: -.15s;
+    }
+
+    @keyframes soundBar {
+      to { height: 12px; }
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+
+    /* Buttons */
+    .button {
+      position: relative;
+      display: inline-flex;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 24px;
+      overflow: hidden;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      color: var(--black);
+      background: var(--green);
+      font-family: var(--mono);
+      font-size: .67rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .3s, background .3s, border-color .3s;
+    }
+
+    .button:hover {
+      color: var(--green);
+      background: transparent;
+    }
+
+    .button--ghost {
+      border-color: var(--line);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .button--ghost:hover {
+      border-color: var(--green);
+    }
+
+    .button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: max(780px, 100svh);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 70% 52%, rgba(93,143,52,.13), transparent 35%),
+        linear-gradient(135deg, #0b0e0b, #060706 70%);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      opacity: .45;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -15%;
+      bottom: -55%;
+      z-index: -1;
+      width: 80vw;
+      height: 80vw;
+      border: 1px solid rgba(141,255,32,.12);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 8vw rgba(141,255,32,.018),
+        0 0 0 16vw rgba(141,255,32,.012);
+    }
+
+    #speedField {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .65;
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      min-height: max(780px, 100svh);
+      padding-top: 118px;
+    }
+
+    .hero__meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .hero__meta span:first-child {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .hero__title {
+      position: absolute;
+      top: 20%;
+      right: var(--pad);
+      left: var(--pad);
+      z-index: 1;
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 800;
+      line-height: .72;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .hero__ninja {
+      display: block;
+      margin-left: .06em;
+      color: var(--white);
+      font-size: clamp(4.5rem, 10vw, 10rem);
+      font-style: italic;
+    }
+
+    .hero__h2r {
+      display: block;
+      color: transparent;
+      font-size: clamp(12rem, 29vw, 30rem);
+      font-style: italic;
+      line-height: .74;
+      text-align: right;
+      -webkit-text-stroke: 1px rgba(238,241,233,.26);
+    }
+
+    .hero__visual {
+      position: absolute;
+      top: 31%;
+      right: -4vw;
+      z-index: 3;
+      width: min(82vw, 1250px);
+      pointer-events: none;
+      perspective: 1200px;
+      will-change: transform;
+    }
+
+    .hero__visual-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero__halo {
+      position: absolute;
+      top: 5%;
+      left: 28%;
+      width: 55%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(141,255,32,.14);
+      filter: blur(90px);
+    }
+
+    .hero__bike {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      opacity: 0;
+      filter: drop-shadow(0 35px 35px rgba(0,0,0,.65));
+      transition: opacity .5s;
+    }
+
+    .hero__bike.is-loaded {
+      opacity: 1;
+    }
+
+    .bike-fallback {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      filter: drop-shadow(0 35px 30px rgba(0,0,0,.55));
+    }
+
+    .hero__intro {
+      position: absolute;
+      bottom: 154px;
+      left: var(--pad);
+      z-index: 5;
+      width: min(330px, 32vw);
+    }
+
+    .hero__intro h2 {
+      margin: 0 0 15px;
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: .95;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .hero__intro p {
+      margin: 0 0 25px;
+      color: #9ca397;
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .hero__telemetry {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(8,10,8,.55);
+      backdrop-filter: blur(12px);
+    }
+
+    .telemetry__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 94px;
+      padding: 20px var(--pad);
+      border-right: 1px solid var(--line);
+    }
+
+    .telemetry__item:last-child {
+      border: 0;
+    }
+
+    .telemetry__item span {
+      color: var(--muted);
+    }
+
+    .telemetry__item strong {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      right: var(--pad);
+      bottom: 125px;
+      z-index: 5;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-cue::after {
+      width: 1px;
+      height: 46px;
+      content: "";
+      background: linear-gradient(var(--green), transparent);
+      animation: scrollCue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollCue {
+      50% { transform: scaleY(.45); transform-origin: top; }
+    }
+
+    /* Shared section styles */
+    .section {
+      position: relative;
+      padding: clamp(90px, 11vw, 170px) 0;
+    }
+
+    .section--light {
+      color: var(--black);
+      background: var(--paper);
+    }
+
+    .section-label {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: clamp(45px, 6vw, 90px);
+    }
+
+    .section-label::after {
+      width: 70px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      opacity: .35;
+    }
+
+    .section-label span:first-child {
+      color: var(--green-dark);
+    }
+
+    .dark-label span:first-child {
+      color: var(--green);
+    }
+
+    /* Statement */
+    .statement__title {
+      max-width: 1200px;
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(5rem, 12.5vw, 13rem);
+      font-weight: 700;
+      line-height: .78;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .statement__title em {
+      color: transparent;
+      font-style: italic;
+      -webkit-text-stroke: 1.5px var(--black);
+    }
+
+    .statement__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 70px;
+    }
+
+    .statement__copy {
+      max-width: 510px;
+      margin: 0;
+      color: #555d51;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.85;
+    }
+
+    .statement__note {
+      justify-self: end;
+      max-width: 280px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-line);
+      color: #687061;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: clamp(70px, 9vw, 130px);
+      border-top: 1px solid var(--dark-line);
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .metric {
+      padding: 35px 25px 35px 0;
+      border-right: 1px solid var(--dark-line);
+    }
+
+    .metric:not(:first-child) {
+      padding-left: 30px;
+    }
+
+    .metric:last-child {
+      border: 0;
+    }
+
+    .metric__value {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-family: var(--display);
+      font-size: clamp(3.5rem, 6vw, 6.5rem);
+      font-weight: 600;
+      line-height: .85;
+      letter-spacing: -.045em;
+    }
+
+    .metric__value small {
+      margin-top: 8px;
+      color: var(--green-dark);
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .08em;
+    }
+
+    .metric__label {
+      display: block;
+      margin-top: 18px;
+      color: #6e7668;
+    }
+
+    /* Sticky engineering sequence */
+    .systems {
+      position: relative;
+      padding: 100px var(--pad);
+      background:
+        radial-gradient(circle at 25% 50%, rgba(141,255,32,.06), transparent 30%),
+        var(--black);
+    }
+
+    .systems__sticky {
+      width: min(100%, 1600px);
+      margin-inline: auto;
+    }
+
+    .systems__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 45px;
+    }
+
+    .systems__header .section-label {
+      margin: 0;
+    }
+
+    .system-counter {
+      color: var(--muted);
+    }
+
+    .system-counter strong {
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .systems__layout {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(45px, 7vw, 120px);
+      align-items: center;
+    }
+
+    .machine {
+      position: relative;
+      display: grid;
+      min-height: 530px;
+      place-items: center;
+    }
+
+    .machine::before,
+    .machine::after {
+      position: absolute;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .machine::before {
+      width: min(38vw, 510px);
+      aspect-ratio: 1;
+    }
+
+    .machine::after {
+      width: min(29vw, 390px);
+      aspect-ratio: 1;
+      border-style: dashed;
+      animation: orbit 25s linear infinite;
+    }
+
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
+    }
+
+    .machine__coordinates {
+      position: absolute;
+      inset: 0;
+      color: #555e51;
+      pointer-events: none;
+    }
+
+    .machine__coordinates span:nth-child(2) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+
+    .turbine {
+      position: relative;
+      z-index: 2;
+      width: min(32vw, 410px);
+      filter: drop-shadow(0 0 35px rgba(141,255,32,.1));
+    }
+
+    .system-panels {
+      position: relative;
+    }
+
+    .system-panel {
+      max-width: 520px;
+    }
+
+    .system-panel__index {
+      display: inline-flex;
+      margin-bottom: 30px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      color: var(--green);
+    }
+
+    .system-panel h3 {
+      margin: 0 0 24px;
+      font-family: var(--display);
+      font-size: clamp(3.7rem, 6vw, 6.5rem);
+      font-weight: 600;
+      line-height: .82;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .system-panel p {
+      max-width: 440px;
+      margin: 0;
+      color: #969e91;
+      font-size: .95rem;
+      line-height: 1.85;
+    }
+
+    .system-panel__spec {
+      display: flex;
+      gap: 30px;
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #c4cabd;
+    }
+
+    .system-panel + .system-panel {
+      margin-top: 80px;
+    }
+
+    .system-dots {
+      display: none;
+    }
+
+    @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+      .systems {
+        height: 330vh;
+        padding: 0 var(--pad);
+      }
+
+      .systems__sticky {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        min-height: 720px;
+        padding: 90px 0 35px;
+      }
+
+      .system-panels {
+        min-height: 470px;
+      }
+
+      .system-panel {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        opacity: 0;
+        transform: translateY(calc(-50% + 35px));
+        transition: opacity .55s, transform .55s;
+        pointer-events: none;
+      }
+
+      .system-panel.is-active {
+        opacity: 1;
+        transform: translateY(-50%);
+        pointer-events: auto;
+      }
+
+      .system-dots {
+        position: absolute;
+        right: 0;
+        bottom: 35px;
+        left: 0;
+        display: flex;
+        gap: 7px;
+      }
+
+      .system-dots i {
+        width: 40px;
+        height: 2px;
+        background: var(--line);
+        transition: background .3s, width .3s;
+      }
+
+      .system-dots i.active {
+        width: 80px;
+        background: var(--green);
+      }
+    }
+
+    /* Performance */
+    .performance {
+      overflow: hidden;
+      background: #0c0f0c;
+    }
+
+    .performance::before {
+      position: absolute;
+      top: 10%;
+      right: -10%;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      content: "";
+      background: rgba(141,255,32,.06);
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    .performance__heading {
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap: 50px;
+      align-items: end;
+      margin-bottom: 70px;
+    }
+
+    .performance__heading h2,
+    .specs__heading h2,
+    .finale h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(5rem, 10vw, 10rem);
+      font-weight: 700;
+      line-height: .78;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    .performance__heading h2 span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .performance__heading p {
+      max-width: 390px;
+      margin: 0;
+      color: #929a8d;
+      line-height: 1.8;
+    }
+
+    .dyno {
+      position: relative;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.018);
+      box-shadow: 0 50px 120px rgba(0,0,0,.25);
+    }
+
+    .dyno__left {
+      padding: clamp(24px, 4vw, 55px);
+      border-right: 1px solid var(--line);
+    }
+
+    .dyno__top {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    #dynoStatus {
+      color: var(--green);
+    }
+
+    .gauge {
+      position: relative;
+      width: min(100%, 400px);
+      margin: 10px auto -5px;
+    }
+
+    .gauge__track,
+    .gauge__active {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .gauge__track {
+      stroke: rgba(255,255,255,.09);
+    }
+
+    .gauge__active {
+      stroke: var(--green);
+      filter: drop-shadow(0 0 7px rgba(141,255,32,.45));
+    }
+
+    .gauge__needle {
+      stroke: var(--green);
+      stroke-width: 2;
+      transform-origin: 160px 160px;
+    }
+
+    .gauge__center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .gauge__speed {
+      font-family: var(--display);
+      font-size: clamp(5rem, 9vw, 8rem);
+      font-weight: 600;
+      line-height: .8;
+      letter-spacing: -.04em;
+    }
+
+    .gauge__unit {
+      margin-top: 20px;
+      color: var(--muted);
+    }
+
+    .dyno__outputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dyno__output {
+      padding: 20px 10px;
+      border-right: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .dyno__output:last-child {
+      border: 0;
+    }
+
+    .dyno__output span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+    }
+
+    .dyno__output strong {
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 500;
+    }
+
+    .dyno__right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(24px, 4vw, 55px);
+    }
+
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .power-graph {
+      width: 100%;
+      margin: 25px 0;
+      overflow: visible;
+    }
+
+    .graph-grid {
+      stroke: rgba(255,255,255,.08);
+      stroke-width: 1;
+    }
+
+    .graph-area {
+      fill: url(#graphGradient);
+    }
+
+    .graph-line {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 3;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(141,255,32,.35));
+    }
+
+    .throttle-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    #throttleValue {
+      color: var(--green);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      margin: 15px 0;
+      border-radius: 0;
+      appearance: none;
+      background: linear-gradient(
+        to right,
+        var(--green) 0 var(--value, 0%),
+        rgba(255,255,255,.14) var(--value, 0%) 100%
+      );
+      cursor: ew-resize;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      width: 19px;
+      height: 34px;
+      border: 4px solid var(--black);
+      border-radius: 2px;
+      appearance: none;
+      background: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 28px;
+      border: 4px solid var(--black);
+      border-radius: 2px;
+      background: var(--green);
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0 30px;
+      color: #596153;
+    }
+
+    .dyno__actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    .dyno__note {
+      margin: 25px 0 0;
+      color: #646d5f;
+      line-height: 1.7;
+    }
+
+    /* Specifications */
+    .specs__heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 70px;
+    }
+
+    .specs__heading h2 {
+      font-size: clamp(4.7rem, 9vw, 9rem);
+    }
+
+    .specs__heading p {
+      max-width: 280px;
+      margin: 0;
+      color: #687061;
+      line-height: 1.8;
+    }
+
+    .spec-table {
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: .65fr 1.35fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 105px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--dark-line);
+      transition: padding .3s, background .3s;
+    }
+
+    .spec-row:hover {
+      padding-right: 20px;
+      padding-left: 20px;
+      background: rgba(8,10,8,.035);
+    }
+
+    .spec-row span {
+      color: #687061;
+    }
+
+    .spec-row strong {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    /* Finale */
+    .marquee {
+      overflow: hidden;
+      padding: 17px 0;
+      color: var(--black);
+      background: var(--green);
+      white-space: nowrap;
+    }
+
+    .marquee__inner {
+      display: flex;
+      gap: 35px;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .finale {
+      min-height: 850px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .finale::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: transparent;
+      content: "H2R";
+      font-family: var(--display);
+      font-size: 52vw;
+      font-weight: 800;
+      font-style: italic;
+      line-height: .7;
+      -webkit-text-stroke: 1px rgba(141,255,32,.08);
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .finale__content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .finale h2 {
+      margin: 35px 0 55px;
+      font-size: clamp(6rem, 14vw, 14rem);
+    }
+
+    .finale h2 span {
+      color: transparent;
+      font-style: italic;
+      -webkit-text-stroke: 1px var(--green);
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      padding: 35px var(--pad);
+      border-top: 1px solid var(--line);
+      color: #6e7769;
+    }
+
+    footer p {
+      max-width: 680px;
+      margin: 0;
+    }
+
+    /* Cursor */
+    .cursor,
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2300;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cursor {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(141,255,32,.8);
+      transition: width .2s, height .2s, background .2s;
+    }
+
+    .cursor.is-hovering {
+      width: 62px;
+      height: 62px;
+      background: rgba(141,255,32,.1);
+    }
+
+    .cursor-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--green);
+    }
+
+    body.custom-cursor,
+    body.custom-cursor a,
+    body.custom-cursor button,
+    body.custom-cursor input {
+      cursor: none;
+    }
+
+    body.custom-cursor .cursor,
+    body.custom-cursor .cursor-dot {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1050px) {
+      .site-nav {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 100px var(--pad);
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(8,10,8,.98);
+        transition: opacity .3s, visibility .3s;
+      }
+
+      .nav-links.open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .nav-links a {
+        font-family: var(--display);
+        font-size: clamp(3.5rem, 10vw, 6rem);
+        font-weight: 600;
+        letter-spacing: -.02em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero__visual {
+        top: 36%;
+        right: -13vw;
+        width: 105vw;
+      }
+
+      .hero__intro {
+        width: 290px;
+      }
+
+      .telemetry__item {
+        padding-inline: 25px;
+      }
+
+      .performance__heading {
+        grid-template-columns: 1fr;
+      }
+
+      .dyno {
+        grid-template-columns: 1fr;
+      }
+
+      .dyno__left {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero__h2r {
+        font-size: 34vw;
+      }
+
+      .hero__visual {
+        top: 34%;
+        right: -23vw;
+        width: 135vw;
+      }
+
+      .hero__intro {
+        bottom: 175px;
+      }
+
+      .hero__telemetry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .telemetry__item {
+        min-height: 62px;
+        padding: 12px 20px;
+      }
+
+      .telemetry__item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .telemetry__item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .telemetry__item strong {
+        font-size: 1.25rem;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      .statement__grid,
+      .systems__layout,
+      .specs__heading {
+        grid-template-columns: 1fr;
+      }
+
+      .statement__note {
+        justify-self: start;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric:nth-child(2) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+2) {
+        border-bottom: 1px solid var(--dark-line);
+      }
+
+      .machine {
+        min-height: 400px;
+      }
+
+      .machine::before {
+        width: min(78vw, 420px);
+      }
+
+      .machine::after {
+        width: min(60vw, 320px);
+      }
+
+      .turbine {
+        width: min(65vw, 340px);
+      }
+
+      .specs__heading {
+        display: grid;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-nav {
+        min-height: 72px;
+      }
+
+      .brand__name small,
+      .sound-label {
+        display: none;
+      }
+
+      .sound-toggle {
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .hero,
+      .hero__content {
+        min-height: 800px;
+      }
+
+      .hero__content {
+        padding-top: 100px;
+      }
+
+      .hero__meta span:last-child {
+        display: none;
+      }
+
+      .hero__title {
+        top: 20%;
+      }
+
+      .hero__ninja {
+        font-size: 21vw;
+      }
+
+      .hero__h2r {
+        margin-top: .08em;
+        font-size: 42vw;
+      }
+
+      .hero__visual {
+        top: 33%;
+        right: -36vw;
+        width: 165vw;
+      }
+
+      .hero__intro {
+        right: 20px;
+        bottom: 170px;
+        left: 20px;
+        width: auto;
+      }
+
+      .hero__intro h2 {
+        display: none;
+      }
+
+      .hero__intro p {
+        max-width: 300px;
+        margin-bottom: 18px;
+        font-size: .76rem;
+      }
+
+      .telemetry__item {
+        gap: 8px;
+        padding-inline: 14px;
+      }
+
+      .telemetry__item .mono {
+        font-size: .5rem;
+      }
+
+      .statement__title {
+        font-size: 21vw;
+      }
+
+      .metric {
+        padding: 25px 10px 25px 0;
+      }
+
+      .metric:not(:first-child) {
+        padding-left: 18px;
+      }
+
+      .metric__value {
+        font-size: 3.7rem;
+      }
+
+      .systems {
+        padding-inline: 20px;
+      }
+
+      .system-panel h3 {
+        font-size: 4rem;
+      }
+
+      .dyno__left,
+      .dyno__right {
+        padding: 20px;
+      }
+
+      .dyno__output strong {
+        font-size: 1.3rem;
+      }
+
+      .dyno__output .mono {
+        font-size: .5rem;
+      }
+
+      .dyno__actions {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 25px 0;
+      }
+
+      .finale {
+        min-height: 650px;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+
+      .cursor,
+      .cursor-dot,
+      #speedField {
+        display: none;
+      }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      body.is-loading { overflow: auto; }
+      .preloader { display: none; }
+    </style>
+  </noscript>
+</head>
+
+<body class="is-loading">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__content">
+      <div class="preloader__top">
+        <div class="preloader__mark">H2R</div>
+        <div class="preloader__number" id="loaderNumber">000</div>
+      </div>
+      <div class="preloader__track">
+        <div class="preloader__bar" id="loaderBar"></div>
+      </div>
+      <div class="preloader__bottom mono">
+        <span>Supercharging experience</span>
+        <span>310 PS / Track only</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="#home" aria-label="Ninja H2R home">
+      <span class="brand__icon">N</span>
+      <span class="brand__name">
+        NINJA H2R
+        <small>Hypercharged / Track born</small>
+      </span>
+    </a>
+
+    <nav class="nav-links mono" id="navLinks" aria-label="Primary navigation">
+      <a href="#story">Philosophy</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#performance">Performance</a>
+      <a href="#specifications">Specifications</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        class="sound-toggle mono"
+        id="soundToggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Enable synthesized engine sound"
+      >
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound off</span>
+      </button>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <canvas id="speedField" aria-hidden="true"></canvas>
+
+      <div class="hero__content container">
+        <div class="hero__meta mono">
+          <span><i class="status-dot"></i> Track-only hypersport</span>
+          <span>35.5122° N / 139.7850° E</span>
+        </div>
+
+        <h1 class="hero__title" aria-label="Ninja H2R">
+          <span class="hero__ninja" aria-hidden="true">Ninja</span>
+          <span class="hero__h2r" aria-hidden="true">H2R</span>
+        </h1>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="hero__visual-inner" id="heroVisualInner">
+            <div class="hero__halo"></div>
+
+            <!--
+              Highest-impact visual upgrade:
+              Add a licensed transparent image at assets/h2r-hero.webp.
+              The original SVG illustration below remains as a fallback.
+            -->
+            <img
+              class="hero__bike"
+              id="heroBike"
+              src="assets/h2r-hero.webp"
+              width="1600"
+              height="850"
+              alt="Kawasaki Ninja H2R side profile"
+              fetchpriority="high"
+            />
+
+            <svg
+              class="bike-fallback"
+              id="bikeFallback"
+              viewBox="0 0 1200 570"
+              role="img"
+              aria-label="Technical illustration of a supercharged sport motorcycle"
+            >
+              <defs>
+                <linearGradient id="bodyGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#424b3e"/>
+                  <stop offset=".35" stop-color="#171c17"/>
+                  <stop offset="1" stop-color="#050705"/>
+                </linearGradient>
+                <linearGradient id="metalGradient">
+                  <stop stop-color="#899184"/>
+                  <stop offset=".5" stop-color="#282e27"/>
+                  <stop offset="1" stop-color="#666e61"/>
+                </linearGradient>
+              </defs>
+
+              <g opacity=".55" stroke="#8dff20" stroke-linecap="round">
+                <path d="M20 235H285" stroke-width="3"/>
+                <path d="M0 285H205"/>
+                <path d="M60 340H250" stroke-width="2"/>
+              </g>
+
+              <!-- Wheels -->
+              <g transform="translate(270 403)">
+                <circle r="130" fill="#080a08" stroke="#252b24" stroke-width="14"/>
+                <circle r="94" fill="#111510" stroke="#717b6b" stroke-width="5"/>
+                <circle r="66" fill="none" stroke="#5b6555" stroke-width="9" stroke-dasharray="4 9"/>
+                <g stroke="#626c5c" stroke-width="6">
+                  <path d="M0-88V88M-88 0H88M-62-62L62 62M-62 62L62-62"/>
+                </g>
+                <circle r="18" fill="url(#metalGradient)"/>
+              </g>
+
+              <g transform="translate(955 403)">
+                <circle r="130" fill="#080a08" stroke="#252b24" stroke-width="14"/>
+                <circle r="94" fill="#111510" stroke="#717b6b" stroke-width="5"/>
+                <circle r="70" fill="none" stroke="#818b7b" stroke-width="9" stroke-dasharray="5 8"/>
+                <g stroke="#626c5c" stroke-width="6">
+                  <path d="M0-88V88M-88 0H88M-62-62L62 62M-62 62L62-62"/>
+                </g>
+                <circle r="18" fill="url(#metalGradient)"/>
+              </g>
+
+              <!-- Frame and engine -->
+              <g fill="none" stroke="#8dff20" stroke-width="12" stroke-linecap="round">
+                <path d="M402 259L522 407L682 244L794 390L522 407L433 332L679 337"/>
+              </g>
+
+              <path d="M462 295L679 279L744 399L536 432L446 364Z"
+                    fill="#252c23" stroke="#090b09" stroke-width="5"/>
+              <circle cx="604" cy="355" r="68" fill="#151a14" stroke="#5c6656" stroke-width="5"/>
+              <circle cx="604" cy="355" r="35" fill="#090c09" stroke="#8dff20" stroke-width="5"/>
+
+              <!-- Bodywork -->
+              <path
+                d="M145 270L220 203L402 183L507 215L641 193L768 139L849 141L924 184L1084 215L1141 265L1035 285L953 347L782 374L651 379L504 344L397 307L245 295Z"
+                fill="url(#bodyGradient)"
+                stroke="#050705"
+                stroke-width="5"
+              />
+
+              <path d="M741 154L806 76L886 78L930 181Z" fill="#263027"/>
+              <path d="M810 86H873L906 161L764 151Z" fill="#536451" opacity=".65"/>
+
+              <path d="M161 258L227 216L424 199L384 229L215 244Z" fill="#8dff20"/>
+              <path d="M786 205L1045 222L1101 254L927 255L855 291L751 266Z" fill="#8dff20"/>
+              <path d="M787 318L1003 285L944 329L795 354L680 346Z" fill="#70d611"/>
+              <path d="M424 251L525 232L573 266L470 296Z" fill="#75db14"/>
+
+              <!-- Wings -->
+              <path d="M921 210L1136 186L1080 226L956 241Z" fill="#0b0e0b"/>
+              <path d="M881 328L1084 343L1004 361L859 347Z" fill="#0b0e0b"/>
+              <path d="M1000 198L1120 187" stroke="#8dff20" stroke-width="5"/>
+
+              <!-- Front assembly -->
+              <path d="M953 218L965 391M913 224L935 390"
+                    stroke="url(#metalGradient)" stroke-width="12"/>
+              <path d="M899 309Q947 273 1007 307"
+                    fill="none" stroke="#111510" stroke-width="20"/>
+
+              <g fill="none" stroke="#6b7565" stroke-width="3">
+                <path d="M283 232L385 281M531 218L650 257L704 200"/>
+                <path d="M747 288L890 308M974 209L987 165"/>
+              </g>
+
+              <text x="810" y="258" fill="#eef1e9"
+                    font-family="Barlow Condensed, sans-serif"
+                    font-size="52" font-weight="800" font-style="italic">H2R</text>
+              <text x="518" y="322" fill="#98a38f"
+                    font-family="monospace" font-size="14"
+                    letter-spacing="4">SUPERCHARGED</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero__intro">
+          <h2>Built without<br />compromise.</h2>
+          <p>
+            A supercharged exploration of speed, aerodynamics and engineering
+            at the outer edge of possibility.
+          </p>
+          <a class="button magnetic" href="#story">
+            Enter the experience <span>↓</span>
+          </a>
+        </div>
+
+        <div class="scroll-cue mono">Scroll to accelerate</div>
+
+        <div class="hero__telemetry">
+          <div class="telemetry__item">
+            <span class="mono">Power</span>
+            <strong>310 <small class="mono green">PS</small></strong>
+          </div>
+          <div class="telemetry__item">
+            <span class="mono">Engine</span>
+            <strong>998 <small class="mono green">CM³</small></strong>
+          </div>
+          <div class="telemetry__item">
+            <span class="mono">Torque</span>
+            <strong>165 <small class="mono green">N·M</small></strong>
+          </div>
+          <div class="telemetry__item">
+            <span class="mono">Mass</span>
+            <strong>216 <small class="mono green">KG</small></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="story">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span>01</span><span>Design philosophy</span>
+        </div>
+
+        <h2 class="statement__title reveal">
+          Engineered<br />
+          <em>beyond</em> reason.
+        </h2>
+
+        <div class="statement__grid">
+          <p class="statement__copy reveal">
+            The Ninja H2R is not an exercise in restraint. It is what happens
+            when motorcycle engineering, aerospace thinking and supercharging
+            technology pursue a single outcome: closed-course performance
+            without dilution.
+          </p>
+          <p class="statement__note mono reveal">
+            Every surface manages air.<br />
+            Every component serves speed.<br />
+            Every detail has intent.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <div class="metric reveal">
+            <div class="metric__value">
+              <span data-count="310">310</span><small>PS</small>
+            </div>
+            <span class="metric__label mono">Maximum power</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric__value">
+              <span data-count="998">998</span><small>CM³</small>
+            </div>
+            <span class="metric__label mono">Displacement</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric__value">
+              <span data-count="165">165</span><small>N·M</small>
+            </div>
+            <span class="metric__label mono">Maximum torque</span>
+          </div>
+          <div class="metric reveal">
+            <div class="metric__value">
+              <span data-count="216">216</span><small>KG</small>
+            </div>
+            <span class="metric__label mono">Curb mass</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="systems" id="engineering">
+      <div class="systems__sticky">
+        <div class="systems__header">
+          <div class="section-label mono dark-label">
+            <span>02</span><span>Engineering systems</span>
+          </div>
+          <div class="system-counter mono">
+            System <strong id="systemNumber">01</strong> / 03
+          </div>
+        </div>
+
+        <div class="systems__layout">
+          <div class="machine">
+            <div class="machine__coordinates mono">
+              <span>H2R / CENTRIFUGAL SYSTEM</span>
+              <span>ROTATION / SCROLL LINKED</span>
+            </div>
+
+            <svg class="turbine" viewBox="0 0 500 500" aria-hidden="true">
+              <circle cx="250" cy="250" r="211" fill="#0d100d"
+                      stroke="#343c31" stroke-width="2"/>
+              <circle cx="250" cy="250" r="174" fill="none"
+                      stroke="#8dff20" stroke-opacity=".22"
+                      stroke-width="2" stroke-dasharray="4 10"/>
+              <g id="turbineRotor">
+                <g fill="#252d23" stroke="#65705e" stroke-width="2">
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(45 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(90 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(135 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(180 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(225 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(270 250 250)"/>
+                  <path d="M250 238C268 135 320 90 363 81C331 151 311 208 264 249Z" transform="rotate(315 250 250)"/>
+                </g>
+                <circle cx="250" cy="250" r="62" fill="#0a0d0a"
+                        stroke="#8dff20" stroke-width="5"/>
+                <circle cx="250" cy="250" r="21" fill="#8dff20"/>
+              </g>
+              <path d="M40 250H85M415 250H460M250 40V85M250 415V460"
+                    stroke="#5e6858" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="system-panels">
+            <article class="system-panel is-active" data-system-panel>
+              <span class="system-panel__index mono">01 / Forced induction</span>
+              <h3>Supercharged<br />heart.</h3>
+              <p>
+                A purpose-built centrifugal supercharger compresses intake air,
+                producing relentless acceleration while preserving the compact
+                proportions of a litre-class inline-four engine.
+              </p>
+              <div class="system-panel__spec mono">
+                <span>998 cm³</span><span>Liquid cooled</span><span>DOHC 16 valve</span>
+              </div>
+            </article>
+
+            <article class="system-panel" data-system-panel>
+              <span class="system-panel__index mono">02 / Aerodynamics</span>
+              <h3>Sculpted<br />by air.</h3>
+              <p>
+                Carbon-fibre aerodynamic devices and an aggressive front fairing
+                are designed around high-speed stability. The result is bodywork
+                that looks extreme because its purpose is extreme.
+              </p>
+              <div class="system-panel__spec mono">
+                <span>Carbon aero</span><span>Integrated wings</span><span>Track focused</span>
+              </div>
+            </article>
+
+            <article class="system-panel" data-system-panel>
+              <span class="system-panel__index mono">03 / Chassis</span>
+              <h3>Control at<br />the limit.</h3>
+              <p>
+                A high-tensile steel trellis frame balances rigidity and feedback.
+                Advanced suspension, powerful brakes and electronic rider aids
+                help translate enormous performance into precise control.
+              </p>
+              <div class="system-panel__spec mono">
+                <span>Trellis frame</span><span>Öhlins steering damper</span><span>Brembo brakes</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="system-dots" aria-hidden="true">
+          <i class="active"></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section performance" id="performance">
+      <div class="container">
+        <div class="section-label mono dark-label reveal">
+          <span>03</span><span>Interactive performance</span>
+        </div>
+
+        <div class="performance__heading">
+          <h2 class="reveal">Your right hand.<br /><span>310 PS.</span></h2>
+          <p class="reveal">
+            Drag the throttle, run a complete power sweep, or enable synthesized
+            engine audio for an audiovisual power-band simulation.
+          </p>
+        </div>
+
+        <div class="dyno reveal">
+          <div class="dyno__left">
+            <div class="dyno__top mono">
+              <span>H2R / Virtual dyno</span>
+              <span id="dynoStatus">System idle</span>
+            </div>
+
+            <div class="gauge">
+              <svg viewBox="0 0 320 320" aria-hidden="true">
+                <g id="gaugeTicks" stroke="rgba(255,255,255,.25)"></g>
+                <circle
+                  class="gauge__track"
+                  cx="160" cy="160" r="125"
+                  pathLength="100"
+                  stroke-dasharray="75 25"
+                  transform="rotate(135 160 160)"
+                />
+                <circle
+                  class="gauge__active"
+                  id="rpmArc"
+                  cx="160" cy="160" r="125"
+                  pathLength="100"
+                  stroke-dasharray="0 100"
+                  transform="rotate(135 160 160)"
+                />
+                <line
+                  class="gauge__needle"
+                  id="gaugeNeedle"
+                  x1="160" y1="160" x2="160" y2="55"
+                  transform="rotate(-135 160 160)"
+                />
+                <circle cx="160" cy="160" r="8" fill="#8dff20"/>
+              </svg>
+              <div class="gauge__center">
+                <strong class="gauge__speed" id="speedValue">0</strong>
+                <span class="gauge__unit mono">km/h · simulated</span>
+              </div>
+            </div>
+
+            <div class="dyno__outputs">
+              <div class="dyno__output">
+                <span class="mono">RPM</span>
+                <strong id="rpmValue">1,000</strong>
+              </div>
+              <div class="dyno__output">
+                <span class="mono">Power / PS</span>
+                <strong id="powerValue">0</strong>
+              </div>
+              <div class="dyno__output">
+                <span class="mono">Gear</span>
+                <strong id="gearValue">N</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dyno__right">
+            <div>
+              <div class="graph-header mono">
+                <span>Power delivery</span>
+                <span>0 — 15,000 rpm</span>
+              </div>
+
+              <svg class="power-graph" viewBox="0 0 800 260" aria-hidden="true">
+                <defs>
+                  <linearGradient id="graphGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#8dff20" stop-opacity=".25"/>
+                    <stop offset="1" stop-color="#8dff20" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="graph-grid">
+                  <path d="M30 30H770M30 80H770M30 130H770M30 180H770M30 230H770"/>
+                  <path d="M30 30V230M215 30V230M400 30V230M585 30V230M770 30V230"/>
+                </g>
+                <path class="graph-area" id="graphArea" d=""/>
+                <path class="graph-line" id="graphLine" d=""/>
+                <text x="30" y="253" fill="#687261" font-size="11">1K</text>
+                <text x="710" y="253" fill="#687261" font-size="11">15K</text>
+              </svg>
+            </div>
+
+            <div>
+              <label class="throttle-label mono" for="throttle">
+                <span>Throttle input</span>
+                <output id="throttleValue">0%</output>
+              </label>
+
+              <input
+                id="throttle"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Simulated throttle percentage"
+              />
+
+              <div class="range-labels mono">
+                <span>Idle</span><span>Power band</span><span>Redline</span>
+              </div>
+
+              <div class="dyno__actions">
+                <button class="button magnetic" id="sweepButton" type="button">
+                  Run power sweep <span>↗</span>
+                </button>
+                <button class="button button--ghost" id="resetDyno" type="button">
+                  Reset
+                </button>
+              </div>
+
+              <p class="dyno__note mono">
+                Illustrative simulation only. Not measured dynamometer data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="specifications">
+      <div class="container">
+        <div class="section-label mono reveal">
+          <span>04</span><span>Technical specification</span>
+        </div>
+
+        <div class="specs__heading">
+          <h2 class="reveal">The machine,<br />decoded.</h2>
+          <p class="reveal">
+            Key manufacturer specifications. Figures may vary by model year
+            and market.
+          </p>
+        </div>
+
+        <div class="spec-table">
+          <div class="spec-row reveal">
+            <span class="mono">Engine</span>
+            <strong>Liquid-cooled, supercharged, four-stroke inline four</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Displacement</span>
+            <strong>998 cm³</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Maximum power</span>
+            <strong>228 kW / 310 PS @ 14,000 rpm</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Maximum torque</span>
+            <strong>165 N·m @ 12,500 rpm</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Transmission</span>
+            <strong>Six-speed, return, dog-ring</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Frame</span>
+            <strong>Trellis, high-tensile steel with swingarm mounting plate</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono">Curb mass</span>
+            <strong>216 kg</strong>
+          </div>
+          <div class="spec-row reveal">
+            <span class="mono"> intended environment</span>
+            <strong>Closed-course / track use only</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee mono" aria-hidden="true">
+      <div class="marquee__inner">
+        <span>SUPERCHARGED ✦ TRACK BORN ✦ CARBON AERO ✦ 310 PS ✦ BEYOND REASON ✦</span>
+        <span>SUPERCHARGED ✦ TRACK BORN ✦ CARBON AERO ✦ 310 PS ✦ BEYOND REASON ✦</span>
+      </div>
+    </div>
+
+    <section class="section finale">
+      <div class="finale__content container">
+        <span class="mono green reveal">Closed course. Open possibility.</span>
+        <h2 class="reveal">Beyond<br /><span>reason.</span></h2>
+        <a class="button magnetic reveal" href="#home">
+          Replay the experience <span>↑</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">
+    <p>
+      Independent interactive design concept. Kawasaki, Ninja and H2R belong
+      to their respective owners. This experience is not an official product page.
+    </p>
+    <span>H2R / <span id="year"></span> / Designed in motion</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (selector, context = document) => context.querySelector(selector);
+      const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = matchMedia('(pointer: fine)').matches;
+      const hasGSAP = typeof window.gsap !== 'undefined';
+      const hasScrollTrigger = typeof window.ScrollTrigger !== 'undefined';
+
+      if (hasGSAP && hasScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      $('#year').textContent = new Date().getFullYear();
+
+      /* ---------------------------------------------------------
+         Smooth scrolling
+      --------------------------------------------------------- */
+      let lenis = null;
+
+      if (window.Lenis && hasGSAP && !reducedMotion) {
+        lenis = new Lenis({
+          duration: 1.05,
+          smoothWheel: true,
+          wheelMultiplier: .9
+        });
+
+        if (hasScrollTrigger) {
+          lenis.on('scroll', ScrollTrigger.update);
+        }
+
+        gsap.ticker.add(time => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      $$('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', event => {
+          const target = $(link.getAttribute('href'));
+          if (!target) return;
+
+          event.preventDefault();
+          closeMenu();
+
+          if (lenis) {
+            lenis.scrollTo(target, { offset: -65 });
+          } else {
+            target.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth'
+            });
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------
+         Navigation
+      --------------------------------------------------------- */
+      const siteNav = $('#siteNav');
+      const navLinks = $('#navLinks');
+      const menuToggle = $('#menuToggle');
+
+      function closeMenu() {
+        navLinks.classList.remove('open');
+        document.body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const open = !navLinks.classList.contains('open');
+        navLinks.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = open ? '×' : '☰';
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+
+      const observedSections = $$('main section[id]');
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            $$('#navLinks a').forEach(link => {
+              link.classList.toggle(
+                'active',
+                link.getAttribute('href') === `#${entry.target.id}`
+              );
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        observedSections.forEach(section => navObserver.observe(section));
+      }
+
+      /* ---------------------------------------------------------
+         Local H2R image with SVG fallback
+      --------------------------------------------------------- */
+      const heroBike = $('#heroBike');
+      const bikeFallback = $('#bikeFallback');
+
+      function showHeroBike() {
+        heroBike.classList.add('is-loaded');
+        bikeFallback.style.display = 'none';
+      }
+
+      if (heroBike.complete && heroBike.naturalWidth > 0) {
+        showHeroBike();
+      } else {
+        heroBike.addEventListener('load', showHeroBike);
+        heroBike.addEventListener('error', () => heroBike.remove());
+      }
+
+      /* ---------------------------------------------------------
+         Cinematic loader and hero entrance
+      --------------------------------------------------------- */
+      const preloader = $('#preloader');
+      let experienceStarted = false;
+
+      function removeLoader() {
+        preloader?.remove();
+        document.body.classList.remove('is-loading');
+      }
+
+      function startExperience() {
+        if (experienceStarted) return;
+        experienceStarted = true;
+
+        if (!hasGSAP || reducedMotion) {
+          removeLoader();
+          return;
+        }
+
+        document.body.classList.remove('is-loading');
+
+        const timeline = gsap.timeline({
+          defaults: { ease: 'power4.out' },
+          onComplete: () => preloader?.remove()
+        });
+
+        timeline
+          .to(preloader, {
+            yPercent: -100,
+            duration: .9,
+            ease: 'power4.inOut'
+          })
+          .from('.hero__meta', {
+            y: -18,
+            opacity: 0,
+            duration: .7
+          }, '-=.35')
+          .from('.hero__ninja', {
+            xPercent: -25,
+            opacity: 0,
+            duration: 1.2
+          }, '-=.5')
+          .from('.hero__h2r', {
+            xPercent: 22,
+            opacity: 0,
+            duration: 1.3
+          }, '<.08')
+          .from('#heroVisual', {
+            x: 180,
+            scale: .88,
+            opacity: 0,
+            duration: 1.5
+          }, '<-.9')
+          .from('.hero__intro, .scroll-cue', {
+            y: 28,
+            opacity: 0,
+            stagger: .1,
+            duration: .8
+          }, '-=.8')
+          .from('.telemetry__item', {
+            y: 25,
+            opacity: 0,
+            stagger: .07,
+            duration: .65
+          }, '-=.7');
+      }
+
+      if (!hasGSAP || reducedMotion) {
+        removeLoader();
+        experienceStarted = true;
+      } else {
+        const loader = { value: 0 };
+
+        gsap.to(loader, {
+          value: 310,
+          duration: 1.45,
+          ease: 'power3.inOut',
+          onUpdate: () => {
+            const value = Math.round(loader.value);
+            $('#loaderNumber').textContent = String(value).padStart(3, '0');
+            $('#loaderBar').style.transform = `scaleX(${value / 310})`;
+          },
+          onComplete: startExperience
+        });
+
+        setTimeout(startExperience, 4000);
+      }
+
+      /* ---------------------------------------------------------
+         Scroll choreography
+      --------------------------------------------------------- */
+      if (hasGSAP && hasScrollTrigger && !reducedMotion) {
+        gsap.to('#heroVisual', {
+          yPercent: 22,
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+          }
+        });
+
+        gsap.to('.hero__h2r', {
+          xPercent: -9,
+          opacity: .08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+          }
+        });
+
+        $$('.reveal').forEach(element => {
+          gsap.from(element, {
+            y: 55,
+            opacity: 0,
+            duration: 1.05,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+
+        $$('[data-count]').forEach(element => {
+          const target = Number(element.dataset.count);
+          const counter = { value: 0 };
+
+          element.textContent = '0';
+
+          ScrollTrigger.create({
+            trigger: element,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              gsap.to(counter, {
+                value: target,
+                duration: 1.8,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  element.textContent = Math.round(counter.value);
+                }
+              });
+            }
+          });
+        });
+
+        const media = gsap.matchMedia();
+
+        media.add('(min-width: 861px)', () => {
+          const panels = $$('[data-system-panel]');
+          const dots = $$('.system-dots i');
+          let activeSystem = 0;
+
+          function setSystem(index) {
+            if (index === activeSystem) return;
+            activeSystem = index;
+
+            panels.forEach((panel, i) => {
+              panel.classList.toggle('is-active', i === index);
+            });
+
+            dots.forEach((dot, i) => {
+              dot.classList.toggle('active', i === index);
+            });
+
+            $('#systemNumber').textContent = String(index + 1).padStart(2, '0');
+          }
+
+          const trigger = ScrollTrigger.create({
+            trigger: '.systems',
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: self => {
+              const index = Math.min(2, Math.floor(self.progress * 3));
+              setSystem(index);
+
+              gsap.set('#turbineRotor', {
+                rotation: self.progress * 1440,
+                transformOrigin: '50% 50%'
+              });
+            }
+          });
+
+          return () => trigger.kill();
+        });
+
+        gsap.to('.finale::before', { opacity: 1 });
+      }
+
+      /* ---------------------------------------------------------
+         Navigation state and page progress
+      --------------------------------------------------------- */
+      function updatePageUI() {
+        const scrollable = document.documentElement.scrollHeight - innerHeight;
+        const progress = scrollable > 0 ? scrollY / scrollable : 0;
+
+        $('#pageProgress').style.transform = `scaleX(${progress})`;
+        siteNav.classList.toggle('scrolled', scrollY > 30);
+      }
+
+      addEventListener('scroll', updatePageUI, { passive: true });
+      addEventListener('resize', updatePageUI);
+      updatePageUI();
+
+      /* ---------------------------------------------------------
+         Hero pointer parallax
+      --------------------------------------------------------- */
+      if (hasGSAP && finePointer && !reducedMotion) {
+        const hero = $('.hero');
+        const visual = $('#heroVisualInner');
+
+        hero.addEventListener('pointermove', event => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+
+          gsap.to(visual, {
+            rotationY: x * 5,
+            rotationX: y * -3,
+            x: x * 18,
+            y: y * 10,
+            duration: .8,
+            ease: 'power3.out'
+          });
+        });
+
+        hero.addEventListener('pointerleave', () => {
+          gsap.to(visual, {
+            rotationX: 0,
+            rotationY: 0,
+            x: 0,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         Lightweight canvas speed field
+      --------------------------------------------------------- */
+      const canvas = $('#speedField');
+
+      if (canvas && !reducedMotion) {
+        const context = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+        let canvasVisible = true;
+
+        function createParticle(initial = false) {
+          return {
+            x: initial ? Math.random() * width : width + Math.random() * 200,
+            y: Math.random() * height,
+            length: 15 + Math.random() * 100,
+            speed: .4 + Math.random() * 2.2,
+            alpha: .04 + Math.random() * .18
+          };
+        }
+
+        function resizeCanvas() {
+          const ratio = Math.min(devicePixelRatio || 1, 1.5);
+          const rect = canvas.getBoundingClientRect();
+
+          width = rect.width;
+          height = rect.height;
+          canvas.width = width * ratio;
+          canvas.height = height * ratio;
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+          particles = Array.from(
+            { length: Math.min(75, Math.round(width / 18)) },
+            () => createParticle(true)
+          );
+        }
+
+        function renderParticles() {
+          requestAnimationFrame(renderParticles);
+
+          if (!canvasVisible || document.hidden) return;
+
+          context.clearRect(0, 0, width, height);
+
+          particles.forEach((particle, index) => {
+            context.beginPath();
+            context.strokeStyle = `rgba(141,255,32,${particle.alpha})`;
+            context.lineWidth = .6;
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(particle.x + particle.length, particle.y);
+            context.stroke();
+
+            particle.x -= particle.speed;
+
+            if (particle.x + particle.length < 0) {
+              particles[index] = createParticle();
+            }
+          });
+        }
+
+        const canvasObserver = new IntersectionObserver(entries => {
+          canvasVisible = entries[0].isIntersecting;
+        });
+
+        canvasObserver.observe(canvas);
+        addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        renderParticles();
+      }
+
+      /* ---------------------------------------------------------
+         Dyno graph and simulation
+      --------------------------------------------------------- */
+      const throttle = $('#throttle');
+      const rpmArc = $('#rpmArc');
+      const gaugeNeedle = $('#gaugeNeedle');
+      const graphLine = $('#graphLine');
+      const graphArea = $('#graphArea');
+      const sweepButton = $('#sweepButton');
+      const resetDyno = $('#resetDyno');
+
+      let sweepTween = null;
+      let currentThrottle = 0;
+
+      const ticks = $('#gaugeTicks');
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+
+      for (let i = 0; i <= 60; i++) {
+        const line = document.createElementNS(svgNamespace, 'line');
+        const major = i % 10 === 0;
+
+        line.setAttribute('x1', '160');
+        line.setAttribute('x2', '160');
+        line.setAttribute('y1', major ? '18' : '23');
+        line.setAttribute('y2', major ? '31' : '29');
+        line.setAttribute('stroke-width', major ? '2' : '1');
+        line.setAttribute(
+          'transform',
+          `rotate(${135 + i * 4.5} 160 160)`
+        );
+
+        if (major) line.setAttribute('stroke', '#8dff20');
+        ticks.appendChild(line);
+      }
+
+      function drawGraph(progress) {
+        const points = [];
+        const count = Math.max(1, Math.round(progress * 100));
+
+        for (let i = 0; i <= count; i++) {
+          const normalized = progress * (i / count);
+          const x = 30 + normalized * 740;
+          const y = 230 - Math.pow(normalized, 1.72) * 190;
+          points.push([x, y]);
+        }
+
+        if (points.length < 2) {
+          graphLine.setAttribute('d', '');
+          graphArea.setAttribute('d', '');
+          return;
+        }
+
+        const path = points
+          .map((point, index) =>
+            `${index === 0 ? 'M' : 'L'}${point[0].toFixed(1)} ${point[1].toFixed(1)}`
+          )
+          .join(' ');
+
+        const last = points[points.length - 1];
+
+        graphLine.setAttribute('d', path);
+        graphArea.setAttribute(
+          'd',
+          `${path} L${last[0].toFixed(1)} 230 L30 230 Z`
+        );
+      }
+
+      function updateDyno(value) {
+        const percentage = Math.max(0, Math.min(100, Number(value)));
+        const p = percentage / 100;
+        currentThrottle = percentage;
+
+        const rpm = Math.round((1000 + 14000 * Math.pow(p, .72)) / 100) * 100;
+        const power = Math.round(310 * Math.pow(p, 1.75));
+        const speed = Math.round(400 * Math.pow(p, 1.38));
+        const gear = p === 0 ? 'N' : Math.min(6, Math.floor(p * 6) + 1);
+
+        throttle.value = percentage;
+        throttle.style.setProperty('--value', `${percentage}%`);
+        rpmArc.setAttribute('stroke-dasharray', `${p * 75} 100`);
+        gaugeNeedle.setAttribute(
+          'transform',
+          `rotate(${-135 + p * 270} 160 160)`
+        );
+
+        $('#speedValue').textContent = speed.toLocaleString();
+        $('#rpmValue').textContent = rpm.toLocaleString();
+        $('#powerValue').textContent = power.toLocaleString();
+        $('#gearValue').textContent = gear;
+        $('#throttleValue').textContent = `${Math.round(percentage)}%`;
+
+        $('#dynoStatus').textContent =
+          percentage === 0 ? 'System idle' :
+          percentage >= 99 ? 'Redline' :
+          `Throttle ${Math.round(percentage)}%`;
+
+        drawGraph(p);
+        updateEngineSound(rpm, p);
+      }
+
+      function stopSweep() {
+        if (sweepTween) sweepTween.kill();
+        sweepTween = null;
+        sweepButton.disabled = false;
+        sweepButton.innerHTML = 'Run power sweep <span>↗</span>';
+      }
+
+      throttle.addEventListener('pointerdown', stopSweep);
+      throttle.addEventListener('input', event => {
+        stopSweep();
+        updateDyno(event.target.value);
+      });
+
+      sweepButton.addEventListener('click', () => {
+        stopSweep();
+
+        if (!hasGSAP || reducedMotion) {
+          updateDyno(100);
+          sweepButton.innerHTML = 'Run again <span>↗</span>';
+          return;
+        }
+
+        const simulation = { value: 0 };
+        sweepButton.disabled = true;
+        sweepButton.textContent = 'Supercharger spooling…';
+
+        sweepTween = gsap.to(simulation, {
+          value: 100,
+          duration: 4.2,
+          ease: 'power3.inOut',
+          onUpdate: () => updateDyno(simulation.value),
+          onComplete: () => {
+            sweepTween = null;
+            sweepButton.disabled = false;
+            sweepButton.innerHTML = 'Run again <span>↗</span>';
+          }
+        });
+      });
+
+      resetDyno.addEventListener('click', () => {
+        stopSweep();
+        updateDyno(0);
+      });
+
+      updateDyno(0);
+
+      /* ---------------------------------------------------------
+         Optional synthesized engine audio
+         No autoplay and no external audio file required.
+      --------------------------------------------------------- */
+      const soundToggle = $('#soundToggle');
+      let audioContext = null;
+      let masterGain = null;
+      let engineFilter = null;
+      let oscillators = [];
+      let soundEnabled = false;
+
+      function initializeAudio() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) throw new Error('Web Audio is unavailable');
+
+        audioContext = new AudioContext();
+        masterGain = audioContext.createGain();
+        engineFilter = audioContext.createBiquadFilter();
+
+        masterGain.gain.value = 0;
+        engineFilter.type = 'lowpass';
+        engineFilter.frequency.value = 700;
+        engineFilter.Q.value = 1.4;
+
+        engineFilter.connect(masterGain);
+        masterGain.connect(audioContext.destination);
+
+        [
+          { type: 'sawtooth', ratio: 1, gain: .16 },
+          { type: 'square', ratio: .5, gain: .045 },
+          { type: 'sawtooth', ratio: 2.01, gain: .035 }
+        ].forEach(configuration => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+
+          oscillator.type = configuration.type;
+          oscillator.frequency.value = 50;
+          gain.gain.value = configuration.gain;
+
+          oscillator.connect(gain);
+          gain.connect(engineFilter);
+          oscillator.start();
+
+          oscillators.push({ oscillator, ratio: configuration.ratio });
+        });
+      }
+
+      function updateEngineSound(rpm, throttlePosition) {
+        if (!audioContext || !soundEnabled) return;
+
+        const now = audioContext.currentTime;
+        const firingFrequency = Math.max(28, (rpm / 60) * 2);
+
+        oscillators.forEach(({ oscillator, ratio }) => {
+          oscillator.frequency.setTargetAtTime(
+            firingFrequency * ratio,
+            now,
+            .035
+          );
+        });
+
+        engineFilter.frequency.setTargetAtTime(
+          350 + throttlePosition * 2100,
+          now,
+          .06
+        );
+
+        masterGain.gain.setTargetAtTime(
+          document.hidden ? 0 : .018 + throttlePosition * .055,
+          now,
+          .07
+        );
+      }
+
+      soundToggle.addEventListener('click', async () => {
+        try {
+          if (!audioContext) initializeAudio();
+          await audioContext.resume();
+
+          soundEnabled = !soundEnabled;
+          soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+          soundToggle.setAttribute(
+            'aria-label',
+            soundEnabled
+              ? 'Disable synthesized engine sound'
+              : 'Enable synthesized engine sound'
+          );
+          $('.sound-label', soundToggle).textContent =
+            soundEnabled ? 'Sound on' : 'Sound off';
+
+          if (!soundEnabled) {
+            masterGain.gain.setTargetAtTime(
+              0,
+              audioContext.currentTime,
+              .04
+            );
+          } else {
+            updateEngineSound(
+              1000 + 14000 * Math.pow(currentThrottle / 100, .72),
+              currentThrottle / 100
+            );
+          }
+        } catch (error) {
+          soundToggle.disabled = true;
+          $('.sound-label', soundToggle).textContent = 'Audio unavailable';
+          console.warn(error);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!audioContext || !masterGain) return;
+
+        masterGain.gain.setTargetAtTime(
+          document.hidden || !soundEnabled
+            ? 0
+            : .018 + (currentThrottle / 100) * .055,
+          audioContext.currentTime,
+          .05
+        );
+      });
+
+      /* ---------------------------------------------------------
+         Magnetic buttons and custom cursor
+      --------------------------------------------------------- */
+      if (hasGSAP && finePointer && !reducedMotion) {
+        $$('.magnetic').forEach(button => {
+          button.addEventListener('pointermove', event => {
+            const rect = button.getBoundingClientRect();
+
+            gsap.to(button, {
+              x: (event.clientX - rect.left - rect.width / 2) * .16,
+              y: (event.clientY - rect.top - rect.height / 2) * .16,
+              duration: .3,
+              ease: 'power2.out'
+            });
+          });
+
+          button.addEventListener('pointerleave', () => {
+            gsap.to(button, {
+              x: 0,
+              y: 0,
+              duration: .75,
+              ease: 'elastic.out(1,.4)'
+            });
+          });
+        });
+
+        document.body.classList.add('custom-cursor');
+
+        const cursor = $('#cursor');
+        const cursorDot = $('#cursorDot');
+
+        gsap.set([cursor, cursorDot], {
+          xPercent: -50,
+          yPercent: -50,
+          x: innerWidth / 2,
+          y: innerHeight / 2
+        });
+
+        const cursorX = gsap.quickTo(cursor, 'x', {
+          duration: .35,
+          ease: 'power3.out'
+        });
+        const cursorY = gsap.quickTo(cursor, 'y', {
+          duration: .35,
+          ease: 'power3.out'
+        });
+        const dotX = gsap.quickTo(cursorDot, 'x', { duration: .08 });
+        const dotY = gsap.quickTo(cursorDot, 'y', { duration: .08 });
+
+        addEventListener('pointermove', event => {
+          cursorX(event.clientX);
+          cursorY(event.clientY);
+          dotX(event.clientX);
+          dotY(event.clientY);
+        });
+
+        $$('a, button, input').forEach(element => {
+          element.addEventListener('pointerenter', () => {
+            cursor.classList.add('is-hovering');
+          });
+          element.addEventListener('pointerleave', () => {
+            cursor.classList.remove('is-hovering');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

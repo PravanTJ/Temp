@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ninja H2R — A Machine With No Speed Limit</title>
+  <meta name="description" content="An interactive study of the Kawasaki Ninja H2R. 998 cc, supercharged, 310 PS, closed course only. Built in the design language of animejs.com." />
+  <meta name="theme-color" content="#070908" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9ff3f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%230a0c0a'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-t1fH4TaN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DvkMxFEc.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M4 9v6h3.5L12 19V5L7.5 9H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24">
+      <path d="M4 9v6h3.5L12 19V5L7.5 9H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header id="site-header">
+    <div id="site-header-content" class="layout-container">
+      <div class="heading-logo">
+        <a href="#intro" aria-label="Ninja H2R — back to top">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2c8 0 13 3 15 8 1 3-1 6-5 6-3 0-4-2-4-4 0-1 .4-2 1-2.6C25 8 22.6 7.4 20 7.4c-7 0-11 5-11 12.6S13 32.6 20 32.6c4.6 0 8-2 10-5.6l5 2.6C32 35 27 38 20 38 9.5 38 3 30.6 3 20S9.5 2 20 2Z"/>
+            <path d="M17 11h5v7l7-7h6l-9 9 9 9h-6l-7-7v7h-5V11Z" opacity=".9"/>
+          </svg>
+          <span class="logo-type">
+            <b>NINJA H2R</b>
+            <i>SUPERCHARGED</i>
+          </span>
+        </a>
+        <span class="header-rule" aria-hidden="true"></span>
+        <span class="header-meta text-ui">998 CC / 310 PS</span>
+      </div>
+
+      <nav id="site-menu" aria-label="Primary">
+        <ul>
+          <li><a class="main-nav-link" href="#intro" data-nav="intro">Overview</a></li>
+          <li><a class="main-nav-link" href="#toolbox" data-nav="toolbox">Machine</a></li>
+          <li><a class="main-nav-link" href="#features" data-nav="features">Systems</a></li>
+          <li><a class="main-nav-link" href="#telemetry" data-nav="telemetry">Telemetry</a></li>
+          <li><a class="main-nav-link" href="#acquire" data-nav="acquire">Acquire</a></li>
+          <li>
+            <button id="sound-toggle" class="ui-button ui-outline ui-compact" type="button" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sound" /></svg>
+              <span class="text-ui">Sound off</span>
+            </button>
+          </li>
+          <li><a class="ui-button ui-primary ui-compact" href="#acquire">Configure</a></li>
+        </ul>
+      </nav>
+
+      <button id="toggle-site-menu" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="chapter-hud" aria-hidden="true">
+    <span class="hud-index text-ui">00</span>
+    <span class="hud-name text-ui">Overview</span>
+    <span class="hud-line"><i></i></span>
+  </div>
+
+  <main id="main" class="page">
+    <div class="layout-page">
+
+      <!-- ============================ INTRO ============================ -->
+      <section id="intro" aria-labelledby="intro-title">
+        <div class="hero-stage" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-rings" id="hero-rings"></div>
+          <div class="hero-bike" id="hero-bike"></div>
+          <div class="hero-scan"></div>
+          <div class="hero-fade"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-content">
+            <div class="section-text">
+              <p class="heading-label" id="hero-eyebrow">KAWASAKI · CLOSED COURSE · 001</p>
+              <h2 id="intro-title">
+                <span class="hero-line">Nothing</span>
+                <span class="hero-line">between you</span>
+                <span class="hero-line">and <span class="accent">400</span> km/h.</span>
+              </h2>
+              <p class="hero-copy">
+                The Ninja H2R exists for one reason: to prove what happens when an
+                entire engineering culture is pointed at a single number. 998 cc.
+                Supercharged. No headlight. No mirrors. No road.
+              </p>
+              <div class="cluster">
+                <a class="ui-button ui-primary" href="#toolbox">
+                  Enter the machine
+                  <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                </a>
+                <a class="ui-button ui-outline" href="#telemetry">View telemetry</a>
+                <p class="ui-command"><code>TRACK USE ONLY</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-partners">
+            <span class="heading-label">Systems online</span>
+            <div class="hero-partner-list">
+              <span>Supercharger</span>
+              <span>Trellis</span>
+              <span>Aero</span>
+              <span>IMU</span>
+            </div>
+          </div>
+          <div class="hero-partners">
+            <span class="heading-label">Built with</span>
+            <div class="hero-partner-list">
+              <span>Brembo</span>
+              <span>Öhlins</span>
+              <span>Bridgestone</span>
+              <span>KYB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll" aria-hidden="true">
+          <span class="text-ui">Scroll</span>
+          <i></i>
+        </div>
+      </section>
+
+      <!-- ============================ TOOLBOX ============================ -->
+      <section id="toolbox" class="section" aria-labelledby="toolbox-title">
+        <div class="section-content">
+          <div class="section-text section-centered" data-reveal>
+            <p class="heading-label">02 / The instrument</p>
+            <h2 id="toolbox-title">Twist the throttle.<br />Everything answers.</h2>
+            <p>
+              A live dyno console. Drag the throttle, hold the rev button, switch
+              rider modes. The gauge, the numbers and the sound are all generated
+              in your browser — no video, no samples.
+            </p>
+          </div>
+        </div>
+
+        <div class="dash-dock">
+          <div class="dash-window" data-reveal>
+            <div class="dash-bar">
+              <div class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="dash-title">H2R / DYNO CONSOLE — RUN 004</span>
+              <span class="dash-badge"><i></i>Live</span>
+            </div>
+            <div class="dash-body">
+              <div class="dash-cluster">
+                <svg id="dash-gauge" viewBox="0 0 520 420" role="img" aria-label="Live tachometer and speed gauge"></svg>
+              </div>
+              <div class="dash-side">
+                <dl class="dash-readouts">
+                  <div class="readout">
+                    <dt>Engine</dt>
+                    <dd id="ro-rpm">0<small>rpm</small></dd>
+                  </div>
+                  <div class="readout">
+                    <dt>Speed</dt>
+                    <dd id="ro-speed">0<small>km/h</small></dd>
+                  </div>
+                  <div class="readout">
+                    <dt>Boost</dt>
+                    <dd id="ro-boost">0.0<small>bar</small></dd>
+                  </div>
+                  <div class="readout">
+                    <dt>Power</dt>
+                    <dd id="ro-power">0<small>kW</small></dd>
+                  </div>
+                </dl>
+
+                <div class="dash-field">
+                  <div class="dash-field-head">
+                    <label class="text-ui" for="throttle">Throttle</label>
+                    <output id="throttle-out" for="throttle">0%</output>
+                  </div>
+                  <input id="throttle" class="throttle" type="range" min="0" max="100" step="1" value="0" aria-label="Throttle position" />
+                </div>
+
+                <div class="dash-field">
+                  <div class="dash-field-head">
+                    <span class="text-ui" id="mode-label">Rider mode</span>
+                    <output id="mode-out">SPORT</output>
+                  </div>
+                  <div class="segmented" role="group" aria-labelledby="mode-label">
+                    <button type="button" data-mode="rain" aria-pressed="false">Rain</button>
+                    <button type="button" data-mode="road" aria-pressed="false">Road</button>
+                    <button type="button" data-mode="sport" aria-pressed="true">Sport</button>
+                    <button type="button" data-mode="race" aria-pressed="false">Race</button>
+                  </div>
+                </div>
+
+                <button id="rev" class="rev-button" type="button">
+                  <span>Hold to rev</span>
+                  <kbd class="text-ui">Space</kbd>
+                </button>
+                <p class="dash-hint">
+                  Drag the throttle or hold <b>Space</b>. Enable sound in the header
+                  for a synthesised 998 cc inline-four.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbox-actions" data-reveal>
+          <div class="card card-compact contour">
+            <div class="cluster">
+              <span class="text-ui" style="color:var(--fg-5)">Peak figures</span>
+              <span class="text-ui">310 PS @ 14,000</span>
+              <span class="text-ui">165 Nm @ 12,500</span>
+              <span class="text-ui" style="color:var(--lime)">216 kg kerb</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ FEATURES ============================ -->
+      <section id="features" aria-label="Machine systems">
+        <article class="feature-section color-lime" id="feature-supercharger" data-chapter="supercharger"
+          data-label="Supercharger" data-value="130" data-unit="×1000 rpm" data-bars="1"
+          data-note="Centrifugal impeller · planetary step-up 9.2:1">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="supercharger" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">01 / Forced induction</p>
+              <h2>Air, forced<br />into a decision.</h2>
+              <p>
+                A centrifugal supercharger the size of a fist spins to 130,000 rpm,
+                packing the intake charge until 998 cc behaves like something far
+                larger. Throttle response is immediate because the compressor is
+                geared to the crank — no lag, no waiting.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#telemetry">Boost curve <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#anatomy">Impeller anatomy <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#toolbox">Hear it spin <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-cyan" id="feature-engine" data-chapter="engine"
+          data-label="Engine" data-value="310" data-unit="PS peak" data-bars="2"
+          data-note="998 cc inline-four · 14,000 rpm redline">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="engine" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">02 / Combustion</p>
+              <h2>998 cc<br />of intent.</h2>
+              <p>
+                Four cylinders, forged pistons, a billet crank and a cylinder head
+                designed around the compressor rather than adapted to it. 310 PS at
+                14,000 rpm, and a redline that arrives like a wall.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#telemetry">Power &amp; torque <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#mass">Mass budget <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#acquire">Full specification <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-green" id="feature-frame" data-chapter="frame"
+          data-label="Frame" data-value="1445" data-unit="mm wheelbase" data-bars="3"
+          data-note="High-tensile steel trellis · engine stressed member">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="frame" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">03 / Structure</p>
+              <h2>A cage you<br />can trust.</h2>
+              <p>
+                The trellis is not decoration. High-tensile steel tubes triangulate
+                around the engine, which is a stressed member of the chassis. The
+                result is a frame that tells you exactly what the front tyre is doing.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#mass">Chassis mass <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#telemetry">Yaw behaviour <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#anatomy">Trellis blueprint <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-silver" id="feature-aero" data-chapter="aero"
+          data-label="Aerodynamics" data-value="3" data-unit="carbon winglets" data-bars="4"
+          data-note="Ram-air intake · closed-course downforce package">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="aero" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">04 / Air</p>
+              <h2>The wing<br />is the body.</h2>
+              <p>
+                At 400 km/h the air is no longer scenery. Carbon winglets load the
+                front tyre, the ram-air duct pressurises the airbox, and the bodywork
+                keeps the machine planted when it wants to fly.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#telemetry">Drag vs. downforce <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#anatomy">Winglet section <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#acquire">Aero package <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-red" id="feature-brakes" data-chapter="brakes"
+          data-label="Brakes" data-value="330" data-unit="mm front discs" data-bars="5"
+          data-note="Brembo Stylema · cornering ABS · 4-piston">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="brakes" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">05 / Deceleration</p>
+              <h2>Stopping is<br />a weapon.</h2>
+              <p>
+                Two 330 mm discs and Brembo Stylema calipers, fed by a radial master
+                cylinder. Cornering ABS watches lean angle so you can trail the brakes
+                to the apex instead of surrendering the corner.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#telemetry">Braking trace <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#anatomy">Caliper detail <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#toolbox">Run the dyno <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-lime" id="feature-electronics" data-chapter="electronics"
+          data-label="Electronics" data-value="6" data-unit="axis IMU" data-bars="6"
+          data-note="KTRC · KLCM · KEBC · launch control">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="electronics" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">06 / Control</p>
+              <h2>Six axes<br />of certainty.</h2>
+              <p>
+                A six-axis inertial measurement unit reads pitch, roll and yaw
+                thousands of times a second. Traction control, launch control, engine
+                braking and cornering management are all negotiating on your behalf.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#toolbox">Rider modes <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#telemetry">Traction trace <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#acquire">Electronics pack <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-cyan" id="feature-suspension" data-chapter="suspension"
+          data-label="Suspension" data-value="43" data-unit="mm fork" data-bars="7"
+          data-note="KYB AOS-II front · Öhlins TTX36 rear">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="suspension" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">07 / Composure</p>
+              <h2>Calm at<br />400 km/h.</h2>
+              <p>
+                A 43 mm KYB AOS-II fork up front and an Öhlins TTX36 shock at the
+                rear. The setup is stiff because the forces are enormous, but it still
+                breathes over kerbs and keeps the tyre loaded.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#anatomy">Fork schematic <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#telemetry">Chassis trace <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#mass">Unsprung mass <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-section color-green" id="feature-exhaust" data-chapter="exhaust"
+          data-label="Exhaust" data-value="4" data-unit="into 1" data-bars="8"
+          data-note="Underslung titanium collector · track-only system">
+          <div class="section-content">
+            <div class="feature-demo" data-demo="exhaust" aria-hidden="true"></div>
+            <div class="section-text">
+              <p class="feature-index text-ui">08 / Exit</p>
+              <h2>One collector.<br />No compromise.</h2>
+              <p>
+                Four titanium headers sweep into a single underslung collector that
+                sits where a road bike would carry a catalyst. It is louder than it
+                needs to be, and exactly as loud as it should be.
+              </p>
+              <ul class="feature-links">
+                <li><a href="#toolbox">Exhaust note <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#anatomy">Header routing <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+                <li><a href="#acquire">Track kit <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============================ MASS ============================ -->
+      <section id="mass" class="theme-light section" aria-labelledby="mass-title">
+        <div class="section-content">
+          <div class="section-text" data-reveal>
+            <p class="heading-label">09 / Mass</p>
+            <h2 id="mass-title">Every gram<br />has a job.</h2>
+            <p>
+              There is no luggage, no pillion seat and no sound deadening. What is
+              left is a 216 kg machine with a power-to-weight ratio of 1.44 PS per
+              kilogram — and a very short list of excuses.
+            </p>
+            <div class="mass-total">
+              <b id="mass-total">216</b>
+              <span>kg kerb<br />1.44 PS / kg</span>
+            </div>
+          </div>
+
+          <div class="mass-card" data-reveal>
+            <div class="mass-card-head">
+              <h3>Mass distribution</h3>
+              <span class="text-ui">Est. dry components</span>
+            </div>
+            <div class="mass-chart" id="mass-chart" aria-hidden="true">
+              <span class="mass-bar" style="--w:36%;--c1:#c9ff3f"></span>
+              <span class="mass-bar" style="--w:14%;--c1:#a7d92f"></span>
+              <span class="mass-bar" style="--w:11%;--c1:#86b32a"></span>
+              <span class="mass-bar" style="--w:9%;--c1:#668a24"></span>
+              <span class="mass-bar" style="--w:8%;--c1:#52662c"></span>
+              <span class="mass-bar" style="--w:8%;--c1:#46503a"></span>
+              <span class="mass-bar" style="--w:7%;--c1:#3c4435"></span>
+              <span class="mass-bar" style="--w:7%;--c1:#333a2e"></span>
+            </div>
+            <ul class="mass-list">
+              <li><span class="label-dot" style="background:#c9ff3f"></span>Engine &amp; gearbox <span class="size">78 kg</span></li>
+              <li><span class="label-dot" style="background:#a7d92f"></span>Frame &amp; swingarm <span class="size">30 kg</span></li>
+              <li><span class="label-dot" style="background:#86b32a"></span>Wheels &amp; tyres <span class="size">24 kg</span></li>
+              <li><span class="label-dot" style="background:#668a24"></span>Bodywork <span class="size">19 kg</span></li>
+              <li><span class="label-dot" style="background:#52662c"></span>Suspension &amp; brakes <span class="size">17 kg</span></li>
+              <li><span class="label-dot" style="background:#46503a"></span>Electronics <span class="size">17 kg</span></li>
+              <li><span class="label-dot" style="background:#3c4435"></span>Fuel &amp; fluids <span class="size">16 kg</span></li>
+              <li><span class="label-dot" style="background:#333a2e"></span>Exhaust &amp; ancillaries <span class="size">15 kg</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ PARTNERS ============================ -->
+      <section id="partners" class="section" aria-labelledby="partners-title">
+        <div class="section-content">
+          <div class="section-text" data-reveal>
+            <p class="heading-label">10 / The bench</p>
+            <h2 id="partners-title">Built with people<br />who measure in microns.</h2>
+            <p>
+              A machine like this is a supply chain before it is a motorcycle. These
+              are the names cast into the parts that matter.
+            </p>
+            <p class="text-ui" style="margin-top:var(--space-6);color:var(--fg-5)">Six partners · one tolerance</p>
+          </div>
+          <div class="partner-grid" data-reveal>
+            <div class="partner"><b>Brembo</b><span>Braking systems · Italy</span></div>
+            <div class="partner"><b>Öhlins</b><span>Rear suspension · Sweden</span></div>
+            <div class="partner"><b>Bridgestone</b><span>Racing tyres · Japan</span></div>
+            <div class="partner"><b>KYB</b><span>Front fork · Japan</span></div>
+            <div class="partner"><b>Akrapovič</b><span>Titanium exhaust · Slovenia</span></div>
+            <div class="partner"><b>Bosch</b><span>IMU &amp; ABS · Germany</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ TELEMETRY ============================ -->
+      <section id="telemetry" aria-labelledby="telemetry-title">
+        <div class="telemetry-sticky">
+          <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+          <div class="telemetry-overlay">
+            <div class="telemetry-top text-ui">
+              <span>Run 004 / closed course</span>
+              <span><b>Live</b> · TC 04 · EB 02</span>
+            </div>
+
+            <h2 id="telemetry-title" class="sr-only">Telemetry run</h2>
+            <div class="telemetry-speed">
+              <span class="value" id="telemetry-speed">0</span>
+              <span class="unit">km/h · gear <b id="telemetry-gear">1</b></span>
+            </div>
+            <p class="telemetry-caption">Scroll to open the throttle · 0 → 400 km/h</p>
+
+            <dl class="telemetry-stats">
+              <div class="telemetry-stat">
+                <dt>Engine</dt>
+                <dd><span id="telemetry-rpm">0</span><em>rpm</em></dd>
+              </div>
+              <div class="telemetry-stat is-accent">
+                <dt>Boost</dt>
+                <dd><span id="telemetry-boost">0.0</span><em>bar</em></dd>
+              </div>
+              <div class="telemetry-stat">
+                <dt>Power</dt>
+                <dd><span id="telemetry-power">0</span><em>PS</em></dd>
+              </div>
+              <div class="telemetry-stat">
+                <dt>Gearbox</dt>
+                <dd><span id="telemetry-gearbox">6</span><em>speed</em></dd>
+              </div>
+            </dl>
+          </div>
+          <span class="telemetry-corner tl"></span>
+          <span class="telemetry-corner tr"></span>
+          <span class="telemetry-corner bl"></span>
+          <span class="telemetry-corner br"></span>
+        </div>
+      </section>
+
+      <!-- ============================ ANATOMY ============================ -->
+      <section id="anatomy" class="section" aria-labelledby="anatomy-title">
+        <div class="anatomy-band" id="anatomy-band" aria-hidden="true"></div>
+        <div class="section-content">
+          <div class="anatomy-card" data-reveal>
+            <p class="heading-label">11 / Anatomy</p>
+            <h2 id="anatomy-title">Sectioned.<br />Not simplified.</h2>
+            <p>
+              Every system on this page has a drawing behind it. Open the plate
+              index to see the supercharger, trellis, fork and exhaust as the
+              engineers do: as lines, tolerances and a place to save weight.
+            </p>
+            <div class="cluster">
+              <a class="ui-button ui-primary" href="#features">
+                Browse systems
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+              <a class="ui-button ui-outline" href="#acquire">Plate index</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ ACQUIRE ============================ -->
+      <section id="acquire" class="section" aria-labelledby="acquire-title">
+        <div class="section-content">
+          <div class="acquire-card" data-reveal>
+            <div class="acquire-grid">
+              <div class="acquire-head">
+                <p class="heading-label">12 / Acquire</p>
+                <h2 id="acquire-title">Not a road bike.<br />Not a compromise.</h2>
+                <p>
+                  The H2R is sold as a closed-course machine. No title, no turn
+                  signals, no warranty for the street. What you get is the fastest
+                  production motorcycle Kawasaki has ever built.
+                </p>
+                <div class="acquire-price">
+                  <b>$58,000</b>
+                  <span>MSRP · track only</span>
+                </div>
+                <div class="acquire-actions">
+                  <a class="ui-button ui-primary" href="#acquire" id="reserve-button">
+                    Request a build slot
+                    <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                  </a>
+                  <button class="ui-button ui-outline" type="button" id="spec-button">Download spec sheet</button>
+                </div>
+              </div>
+              <div class="acquire-art" id="acquire-art" aria-hidden="true"></div>
+            </div>
+            <p class="acquire-fine">
+              Manufacturer-claimed figures. H2R is a closed-course model and is not
+              homologated for public roads. Availability, price and specification
+              vary by market. This is an independent design study, not a Kawasaki
+              product page.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================ FOOTER ============================ -->
+    <footer id="site-footer">
+      <div id="site-footer-content">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="heading-logo">
+              <a href="#intro" aria-label="Ninja H2R — back to top">
+                <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+                  <path d="M20 2c8 0 13 3 15 8 1 3-1 6-5 6-3 0-4-2-4-4 0-1 .4-2 1-2.6C25 8 22.6 7.4 20 7.4c-7 0-11 5-11 12.6S13 32.6 20 32.6c4.6 0 8-2 10-5.6l5 2.6C32 35 27 38 20 38 9.5 38 3 30.6 3 20S9.5 2 20 2Z"/>
+                  <path d="M17 11h5v7l7-7h6l-9 9 9 9h-6l-7-7v7h-5V11Z" opacity=".9"/>
+                </svg>
+                <span class="logo-type"><b>NINJA H2R</b><i>SUPERCHARGED</i></span>
+              </a>
+            </div>
+            <p>
+              A closed-course study of the Kawasaki Ninja H2R, rebuilt as an
+              interactive document. Design language reverse-engineered from
+              animejs.com. Built with vanilla ES modules, anime.js and a lot of
+              hand-drawn SVG.
+            </p>
+            <form class="newsletter" id="newsletter" novalidate>
+              <label class="sr-only" for="newsletter-email">Email address</label>
+              <input id="newsletter-email" type="email" name="email" placeholder="you@team.com" autocomplete="email" required />
+              <button type="submit">Join the run</button>
+            </form>
+            <p class="text-ui" id="newsletter-status" role="status" style="margin-top:var(--space-3);color:var(--fg-5)">No spam. Four dispatches a year.</p>
+          </div>
+
+          <div class="footer-block">
+            <p class="heading-label">Site</p>
+            <ul class="links-list">
+              <li><a href="#intro">Overview</a></li>
+              <li><a href="#toolbox">Dyno console</a></li>
+              <li><a href="#features">Systems</a></li>
+              <li><a href="#telemetry">Telemetry</a></li>
+              <li><a href="#mass">Mass budget</a></li>
+              <li><a href="#anatomy">Plate index</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <p class="heading-label">Machine</p>
+            <ul class="links-list">
+              <li><a href="#acquire">Specification</a></li>
+              <li><a href="#acquire">Build slots</a></li>
+              <li><a href="#partners">Partners</a></li>
+              <li><a href="#acquire">Track support</a></li>
+              <li><a href="#acquire">Warranty</a></li>
+              <li><a href="#acquire">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <p class="heading-label">Socials</p>
+            <ul class="links-list">
+              <li><a href="#intro">Instagram <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              <li><a href="#intro">YouTube <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              <li><a href="#intro">X / Twitter <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+              <li><a href="#intro">GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a></li>
+            </ul>
+            <p class="heading-label" style="margin-top:var(--space-6)">Built with</p>
+            <p class="text-ui" style="color:var(--fg-4);line-height:1.9">anime.js v4<br />Vanilla ES modules<br />Hand-drawn SVG</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-wordmark">H2<span>R</span></p>
+          <p class="footer-legal">
+            © 2026 Independent design study. Not affiliated with Kawasaki Motors Ltd.
+            Ninja, H2R and Kawasaki are trademarks of their respective owners.
+            Closed-course use only. Scroll responsibly.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================ FIXED SUB-NAV ============================ -->
+  <aside class="sub-nav" aria-label="Chapter progress">
+    <div class="chapter-card" id="chapter-card" aria-live="off">
+      <div class="chapter-card-head">
+        <span class="text-ui" id="chapter-index">01</span>
+        <b class="text-ui" id="chapter-name">Supercharger</b>
+      </div>
+      <div class="chapter-card-value">
+        <span id="chapter-value">130</span>
+        <small id="chapter-unit">×1000 rpm</small>
+      </div>
+      <p class="chapter-card-note" id="chapter-note">Centrifugal impeller · planetary step-up 9.2:1</p>
+      <div class="chapter-card-bars" id="chapter-bars" aria-hidden="true"></div>
+    </div>
+    <div class="progress-card">
+      <div class="scroll-bar" id="scroll-bar" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="scroll-cursor" id="scroll-cursor"></span>
+        <span class="scroll-cursor scroll-cursor-ghost" id="scroll-cursor-ghost"></span>
+      </div>
+    </div>
+  </aside>
+
+</body>
+</html>

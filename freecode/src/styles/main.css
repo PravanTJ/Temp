@@ -1,0 +1,86 @@
+/* ============================================================
+   H2R — entry stylesheet
+   Design language studied from animejs.com: warm near-black ground,
+   oversized variable display type, mono micro-labels, 1px line work,
+   hue-coded sections and spacious scroll scenes.
+   ============================================================ */
+
+@import "./base.css";
+@import "./components.css";
+@import "./sections.css";
+
+/* ---------------------------------------------------------- boot + intro */
+
+body.is-loading {
+  overflow: hidden;
+}
+
+#preloader {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s var(--ease-out), opacity 0.4s ease 0.55s;
+}
+
+#preloader.is-done {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* hero entrance state — cleared by the JS timeline */
+.js .hero__title .line__inner {
+  transform: translateY(110%);
+}
+
+body.is-loading .hero__meta,
+body.is-loading .hero__copy .eyebrow,
+body.is-loading .hero__lede,
+body.is-loading .hero__actions,
+body.is-loading .hero__bike,
+body.is-loading .hero__foot {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------- reveal */
+
+.js [data-reveal] {
+  transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+}
+
+/* ---------------------------------------------------------- scroll scenes */
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.hero__bike svg.bike {
+  pointer-events: none;
+}
+
+.bike-wheel,
+#bike-charger-blades {
+  transform-box: view-box;
+}
+
+.gallery__track {
+  backface-visibility: hidden;
+}
+
+/* spec table swap */
+.spec-row {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__title .line__inner {
+    transform: none;
+  }
+
+  body.is-loading .hero__meta,
+  body.is-loading .hero__copy .eyebrow,
+  body.is-loading .hero__lede,
+  body.is-loading .hero__actions,
+  body.is-loading .hero__bike,
+  body.is-loading .hero__foot {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ninja-h2r",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Kawasaki Ninja H2R — an interactive machine study, built in the design language of animejs.com",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "animejs": "^4.2.2"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

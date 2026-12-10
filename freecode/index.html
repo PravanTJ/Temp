@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0a" />
+  <title>Ninja H2R — The Supercharged Hypersport | Kawasaki Design Study</title>
+  <meta name="description" content="An interactive design study of the Kawasaki Ninja H2R. 998 cc, supercharged, 310 PS. Explore the machine, the power, the aero and the electronics." />
+  <meta property="og:title" content="Ninja H2R — The Supercharged Hypersport" />
+  <meta property="og:description" content="310 PS. 998 cc. Track only. An interactive design study of the Kawasaki Ninja H2R." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b6ff2e'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%230b0c0a'%3EH2%3C/text%3E%3C/svg%3E" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader__grid"></div>
+    <div class="preloader__row">
+      <span class="mono">KAWASAKI / NINJA H2R</span>
+      <span class="mono">DESIGN STUDY — 2026</span>
+    </div>
+    <div class="preloader__center">
+      <div class="preloader__count"><span id="pre-num">00</span><sup>%</sup></div>
+      <div class="preloader__bar"><i id="pre-bar"></i></div>
+      <div class="preloader__status mono" id="pre-status">PRIMING SUPERCHARGER</div>
+    </div>
+    <div class="preloader__row preloader__row--bottom">
+      <span class="mono">998 CC / INLINE-4</span>
+      <span class="mono">310 PS @ 14,000 RPM</span>
+    </div>
+  </div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Ninja H2R — back to top">
+        <span class="brand__mark">H2<sup>R</sup></span>
+        <span class="brand__text">
+          <span class="brand__maker">KAWASAKI</span>
+          <span class="brand__model">NINJA H2R</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#machine" data-nav="machine"><span>01</span>Machine</a></li>
+          <li><a href="#power" data-nav="power"><span>02</span>Power</a></li>
+          <li><a href="#aero" data-nav="aero"><span>03</span>Aero</a></li>
+          <li><a href="#electronics" data-nav="electronics"><span>04</span>Tech</a></li>
+          <li><a href="#specs" data-nav="specs"><span>05</span>Specs</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--ghost btn--sm" href="#specs">
+          <span>Spec sheet</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================== HERO -->
+    <section class="hero" id="top" data-accent="lime">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <div class="hero__grid"></div>
+        <svg class="hero__arcs" viewBox="0 0 1000 1000" fill="none">
+          <circle cx="500" cy="500" r="492" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/>
+          <circle cx="500" cy="500" r="400" stroke="currentColor" stroke-width="1" stroke-dasharray="60 340" stroke-dashoffset="40"/>
+          <circle cx="500" cy="500" r="308" stroke="currentColor" stroke-width="1" stroke-dasharray="1 14"/>
+          <circle cx="500" cy="500" r="214" stroke="currentColor" stroke-width="1" stroke-dasharray="120 260"/>
+        </svg>
+        <div class="hero__speedlines"></div>
+        <span class="hero__watermark">310</span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__meta">
+          <span class="mono"><i class="dot"></i> 2015 — PRESENT / AKASHI, JAPAN</span>
+          <span class="mono">CLOSED COURSE USE ONLY</span>
+        </div>
+
+        <div class="hero__copy">
+          <p class="eyebrow"><span>SUPERCHARGED</span> <span>998 CC</span> <span>INLINE-FOUR</span></p>
+          <h1 class="hero__title">
+            <span class="line"><span class="line__inner">NINJA</span></span>
+            <span class="line line--accent"><span class="line__inner">H<span class="title-r">2</span>R<svg class="title-slash" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 11 119 1" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
+          </h1>
+          <p class="hero__lede">The most powerful production motorcycle Kawasaki has ever built. A closed-course weapon with a jet engine's heart, wrapped in mirror-black carbon.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#power">
+              <span>Ignite the experience</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.25 12H17M12.5 7.5 17 12 12.5 16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#specs"><span>Full specifications</span></a>
+          </div>
+        </div>
+
+        <div class="hero__bike" id="hero-bike" aria-label="Illustration of the Kawasaki Ninja H2R">
+          <div class="hero__orbit" aria-hidden="true"></div>
+          <div class="bike-notes" aria-hidden="true">
+            <span class="bike-note" data-note="1"><i></i>RAM-AIR INTAKE</span>
+            <span class="bike-note" data-note="2"><i></i>CARBON WINGLET</span>
+            <span class="bike-note" data-note="3"><i></i>TRELLIS FRAME</span>
+            <span class="bike-note" data-note="4"><i></i>SUPERCHARGER</span>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <dl class="hero__stats">
+            <div><dt>MAX POWER</dt><dd><strong data-count="310" data-decimals="0">310</strong><span>PS</span></dd></div>
+            <div><dt>DISPLACEMENT</dt><dd><strong data-count="998" data-decimals="0">998</strong><span>CC</span></dd></div>
+            <div><dt>WET WEIGHT</dt><dd><strong data-count="216" data-decimals="0">216</strong><span>KG</span></dd></div>
+            <div><dt>TOP SPEED*</dt><dd><strong data-count="400" data-decimals="0">400</strong><span>KM/H</span></dd></div>
+          </dl>
+          <a class="scroll-cue" href="#machine">
+            <span class="mono">SCROLL TO IGNITE</span>
+            <span class="scroll-cue__line"><i></i></span>
+          </a>
+        </div>
+      </div>
+      <p class="hero__disclaimer mono">*UNVERIFIED 400 KM/H RECORD ATTEMPT, 2016 — NOT AN INDEPENDENTLY CERTIFIED FIGURE.</p>
+    </section>
+
+    <!-- ======================================================== MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>NINJA H2R <i>✦</i> SUPERCHARGED <i>✦</i> 310 PS <i>✦</i> 14,000 RPM <i>✦</i> TRACK ONLY <i>✦</i> MIRROR COATED <i>✦</i> 998 CC <i>✦</i></span>
+        <span>NINJA H2R <i>✦</i> SUPERCHARGED <i>✦</i> 310 PS <i>✦</i> 14,000 RPM <i>✦</i> TRACK ONLY <i>✦</i> MIRROR COATED <i>✦</i> 998 CC <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ======================================================== MACHINE -->
+    <section class="section section--machine" id="machine" data-accent="lime">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal><span>(01)</span> THE MACHINE</p>
+          <div class="section__head-grid">
+            <h2 class="display" data-reveal>NOT BUILT<br>FOR THE ROAD.</h2>
+            <div class="section__intro" data-reveal>
+              <p>There is no homologation. No compromise. The H2R exists outside the rulebook — a closed-course prototype made real. Carbon bodywork, racing slicks, and a supercharged 998 cc four that makes the laws of physics feel negotiable.</p>
+              <p class="mono muted">ONE OF THE FASTEST &amp; MOST POWERFUL PRODUCTION MOTORCYCLES EVER BUILT.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="machine-grid">
+          <article class="spec-card spec-card--feature" data-reveal>
+            <div class="spec-card__top"><span class="mono">01 / DISPLACEMENT</span><span class="mono">cc</span></div>
+            <div class="spec-card__value"><strong data-count="998" data-decimals="0">998</strong></div>
+            <p>DOHC, 16-valve, liquid-cooled inline-four. 76.0 × 55.0 mm bore and stroke.</p>
+            <div class="spec-card__art" aria-hidden="true"><span>998</span></div>
+          </article>
+          <article class="spec-card" data-reveal>
+            <div class="spec-card__top"><span class="mono">02 / PEAK POWER</span><span class="mono">PS</span></div>
+            <div class="spec-card__value"><strong data-count="310" data-decimals="0">310</strong></div>
+            <p>228 kW at 14,000 rpm. 326 hp with ram-air pressure. No intercooler, no mercy.</p>
+          </article>
+          <article class="spec-card" data-reveal>
+            <div class="spec-card__top"><span class="mono">03 / WET WEIGHT</span><span class="mono">kg</span></div>
+            <div class="spec-card__value"><strong data-count="216" data-decimals="0">216</strong></div>
+            <p>Carbon-fibre panels and a steel trellis frame. 1.44 PS for every kilogram.</p>
+          </article>
+          <article class="spec-card spec-card--outline" data-reveal>
+            <div class="spec-card__top"><span class="mono">04 / TOP SPEED</span><span class="mono">km/h *</span></div>
+            <div class="spec-card__value"><strong data-count="400" data-decimals="0">400</strong></div>
+            <p>Claimed in a 2016 bridge run. Never independently certified. Still absurd.</p>
+          </article>
+        </div>
+
+        <blockquote class="quote" data-reveal>
+          <p>“The H2R you see here is the very pinnacle of what Kawasaki can do… every element is Kawasaki at its very best.”</p>
+          <cite class="mono">— MOTOR CYCLE NEWS, 2014</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ======================================================== POWER / PINNED -->
+    <section class="power" id="power" data-accent="lime">
+      <div class="power__sticky">
+        <div class="power__bg" aria-hidden="true">
+          <div class="power__beam"></div>
+          <span class="power__ghost" id="power-ghost">310</span>
+          <div class="power__ticker mono"><span>SUPERCHARGED</span><span>CENTRIFUGAL</span><span>PLANETARY DRIVE</span><span>8.3:1</span></div>
+        </div>
+
+        <div class="wrap power__inner">
+          <div class="power__copy">
+            <p class="eyebrow"><span>(02)</span> POWERTRAIN</p>
+            <h2 class="display display--md">A JET ENGINE<br>WITH A WHEEL<br>AT EACH END.</h2>
+            <p class="power__text">A two-speed centrifugal supercharger, driven by the crankshaft through a planetary gear set, forces the intake charge into a 998 cc inline-four. The curve climbs like a turbine — and it never stops pulling.</p>
+
+            <div class="power__readouts">
+              <div class="readout">
+                <span class="mono">ENGINE SPEED</span>
+                <strong><span id="rpm-value">0</span><small>RPM</small></strong>
+              </div>
+              <div class="readout">
+                <span class="mono">ROAD SPEED</span>
+                <strong><span id="speed-value">0</span><small>KM/H</small></strong>
+              </div>
+              <div class="readout readout--gear">
+                <span class="mono">GEAR</span>
+                <strong id="gear-value">N</strong>
+              </div>
+            </div>
+
+            <div class="power__meter">
+              <span class="mono">BOOST PRESSURE</span>
+              <div class="meter"><i id="boost-bar"></i></div>
+              <span class="mono" id="boost-value">0.0</span>
+            </div>
+          </div>
+
+          <div class="power__dial">
+            <svg class="tach" viewBox="0 0 520 520" role="img" aria-label="Animated tachometer, zero to fourteen thousand rpm">
+              <defs>
+                <linearGradient id="tachArc" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--accent)"/>
+                  <stop offset="1" stop-color="#5cffb1"/>
+                </linearGradient>
+              </defs>
+              <circle class="tach__ring" cx="260" cy="260" r="226"/>
+              <circle class="tach__progress" id="tach-progress" cx="260" cy="260" r="226" pathLength="100"/>
+              <g class="tach__ticks" id="tach-ticks"></g>
+              <g class="tach__labels" id="tach-labels"></g>
+              <g id="tach-needle" class="tach__needle">
+                <line x1="260" y1="292" x2="260" y2="96"/>
+                <circle cx="260" cy="260" r="9"/>
+              </g>
+              <circle class="tach__hub" cx="260" cy="260" r="52"/>
+              <text class="tach__brand" x="260" y="248" text-anchor="middle">H2R</text>
+              <text class="tach__sub" x="260" y="272" text-anchor="middle">SUPERCHARGED</text>
+              <text class="tach__rpm-label" x="260" y="330" text-anchor="middle" id="tach-digital">0</text>
+              <text class="tach__unit" x="260" y="352" text-anchor="middle">RPM × 1000</text>
+            </svg>
+            <div class="power__status mono" id="power-status">IDLE / READY</div>
+            <div class="power__facts">
+              <span class="mono"><i></i> TWO-SPEED CENTRIFUGAL</span>
+              <span class="mono"><i></i> FORGED PISTONS</span>
+              <span class="mono"><i></i> RACE-SPEC CAMS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="power__scrollhint mono" aria-hidden="true"><span>SCROLL</span><i></i></div>
+
+        <div class="power__impeller" aria-hidden="true">
+          <svg viewBox="0 0 200 200" id="impeller">
+            <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+            <g id="impeller-blades" style="transform-origin:100px 100px">
+              <path d="M100 100 C120 74 150 66 168 76 C146 88 128 96 100 100Z" fill="currentColor" fill-opacity=".85"/>
+              <path d="M100 100 C126 120 134 150 124 168 C112 146 104 128 100 100Z" fill="currentColor" fill-opacity=".85"/>
+              <path d="M100 100 C80 126 50 134 32 124 C54 112 72 104 100 100Z" fill="currentColor" fill-opacity=".85"/>
+              <path d="M100 100 C74 80 66 50 76 32 C88 54 96 72 100 100Z" fill="currentColor" fill-opacity=".85"/>
+            </g>
+            <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor"/>
+          </svg>
+          <span class="mono">SUPERCHARGER / CUTAWAY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== DYNO -->
+    <section class="section section--dyno" id="dyno" data-accent="lime">
+      <div class="wrap">
+        <div class="dyno__head">
+          <div>
+            <p class="eyebrow" data-reveal><span>(02.1)</span> INTERACTIVE DYNO</p>
+            <h2 class="display display--md" data-reveal>RUN THE<br>NUMBERS.</h2>
+          </div>
+          <div class="dyno__intro" data-reveal>
+            <p>Drag the throttle to sweep the rev range. Power and torque are plotted against engine speed, with the figures modelled from Kawasaki's claimed peaks.</p>
+            <p class="mono muted">MODELLED CURVE — ILLUSTRATIVE, NOT A DYNO SHEET.</p>
+          </div>
+        </div>
+
+        <div class="dyno card" data-reveal>
+          <div class="dyno__readouts">
+            <div><span class="mono">RPM</span><strong id="dyno-rpm">11,000</strong></div>
+            <div><span class="mono">POWER</span><strong><span id="dyno-power">243.5</span><small>PS</small></strong></div>
+            <div><span class="mono">TORQUE</span><strong><span id="dyno-torque">154.0</span><small>N·M</small></strong></div>
+          </div>
+
+          <div class="dyno__chart">
+            <div class="dyno__legend">
+              <span class="mono"><i class="key key--power"></i>POWER / PS</span>
+              <span class="mono"><i class="key key--torque"></i>TORQUE / N·M</span>
+            </div>
+            <svg id="dyno-svg" viewBox="0 0 900 360" role="img" aria-label="Horsepower and torque curves from 2,000 to 14,000 rpm">
+              <g id="dyno-grid"></g>
+              <path id="dyno-power-line" fill="none" stroke="url(#dynoGrad)" stroke-width="2.5"/>
+              <path id="dyno-torque-line" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 5"/>
+              <defs>
+                <linearGradient id="dynoGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#4effa8"/>
+                  <stop offset="1" stop-color="var(--accent)"/>
+                </linearGradient>
+              </defs>
+              <g id="dyno-dot-power"><circle r="6" fill="var(--accent)"/><circle r="13" fill="none" stroke="var(--accent)" stroke-opacity=".35"/></g>
+              <g id="dyno-dot-torque"><circle r="4" fill="var(--ink-2)"/></g>
+              <g id="dyno-x-labels"></g>
+              <g id="dyno-y-labels"></g>
+            </svg>
+          </div>
+
+          <div class="dyno__controls">
+            <label class="range-label mono" for="dyno-range">THROTTLE</label>
+            <input id="dyno-range" class="range" type="range" min="2000" max="14000" step="100" value="11000" aria-label="Engine speed in rpm" />
+            <div class="dyno__range-scale mono"><span>2K</span><span>8K</span><span>14K</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== AERO -->
+    <section class="section section--aero" id="aero" data-accent="cyan">
+      <div class="wrap">
+        <div class="aero__head">
+          <div>
+            <p class="eyebrow" data-reveal><span>(03)</span> AERODYNAMICS</p>
+            <h2 class="display" data-reveal>CUT THROUGH<br>THE AIR.</h2>
+          </div>
+          <div class="aero__intro" data-reveal>
+            <p>Carbon winglets, a ram-air nose and a wind-tunnel-sculpted fairing work as one system. Their job is not just downforce — it is stability at the speeds where a motorcycle stops behaving like a motorcycle.</p>
+            <p class="mono muted">DRAG YOUR CURSOR THROUGH THE FLOW.</p>
+          </div>
+        </div>
+
+        <div class="windtunnel card" data-reveal>
+          <div class="windtunnel__bar">
+            <span class="mono"><i class="live-dot"></i> VIRTUAL WIND TUNNEL / LIVE</span>
+            <span class="mono">SIMULATION — ILLUSTRATIVE</span>
+          </div>
+          <div class="windtunnel__stage">
+            <canvas id="wind-canvas"></canvas>
+            <div class="windtunnel__bike" aria-hidden="true">
+              <svg viewBox="0 0 240 160" fill="none">
+                <path d="M28 132 C42 86 86 62 130 66 C176 70 208 94 220 132" stroke="currentColor" stroke-opacity=".35"/>
+                <path d="M52 124 C78 96 106 84 140 86 L176 96 C188 106 196 116 202 128" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M40 110 C54 96 66 92 80 94 L62 114Z" fill="currentColor" fill-opacity=".5"/>
+                <path d="M70 105 C86 96 98 94 110 96 L92 112Z" fill="currentColor" fill-opacity=".3"/>
+                <circle cx="64" cy="130" r="22" stroke="currentColor" stroke-opacity=".45"/>
+                <circle cx="192" cy="130" r="22" stroke="currentColor" stroke-opacity=".45"/>
+              </svg>
+              <div class="windtunnel__caption mono">H2R / AERO PROFILE</div>
+            </div>
+            <div class="windtunnel__stream" aria-hidden="true"></div>
+          </div>
+
+          <div class="windtunnel__readouts">
+            <div class="wt-readout">
+              <span class="mono">FLOW STABILITY</span>
+              <strong><span id="aero-stability">86</span><small>/100</small></strong>
+              <div class="meter"><i id="aero-stability-bar"></i></div>
+            </div>
+            <div class="wt-readout">
+              <span class="mono">FRONT DOWNFORCE</span>
+              <strong><span id="aero-downforce">0.42</span><small>a.u.</small></strong>
+              <div class="meter"><i id="aero-downforce-bar"></i></div>
+            </div>
+            <div class="wt-readout">
+              <span class="mono">AIRSPEED</span>
+              <strong><span id="aero-speed">300</span><small>KM/H</small></strong>
+            </div>
+            <div class="wt-readout wt-readout--controls">
+              <div class="switch-row">
+                <span class="mono">WINGLETS</span>
+                <button class="switch is-on" id="winglet-toggle" role="switch" aria-checked="true" aria-label="Toggle winglets">
+                  <i></i><span class="switch__label">DEPLOYED</span>
+                </button>
+              </div>
+              <label class="mono range-label" for="aero-range">AIRSPEED</label>
+              <input id="aero-range" class="range range--sm" type="range" min="100" max="400" step="10" value="300" aria-label="Simulated airspeed" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== ELECTRONICS -->
+    <section class="section section--electronics" id="electronics" data-accent="violet">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal><span>(04)</span> ELECTRONICS</p>
+          <div class="section__head-grid">
+            <h2 class="display" data-reveal>A BRAIN THAT<br>THINKS AT<br>14,000 RPM.</h2>
+            <div class="section__intro" data-reveal>
+              <p>A six-axis IMU reads the chassis hundreds of times a second. The electronics do not soften the H2R — they let you use more of it. Tap any system to open it up.</p>
+              <p class="mono muted"><i class="live-dot"></i> ALL SYSTEMS ONLINE</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ecu-grid" id="ecu-grid">
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">01</span>
+              <span class="ecu-card__name">KTRC</span>
+              <span class="ecu-card__sub mono">TRACTION CONTROL</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Multi-mode intervention tuned for slicks and closed-circuit grip. It watches wheel speed against chassis attitude and trims torque before the rear lets go.</p>
+                <span class="mono muted">SYSTEM / TRACTION</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">02</span>
+              <span class="ecu-card__name">KLCM</span>
+              <span class="ecu-card__sub mono">LAUNCH CONTROL</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Holds engine speed in the sweet spot and manages clutch engagement for a repeatable, wheelie-controlled start. Designed for the first 60 feet, not the last mile.</p>
+                <span class="mono muted">SYSTEM / LAUNCH</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">03</span>
+              <span class="ecu-card__name">KEBC</span>
+              <span class="ecu-card__sub mono">ENGINE BRAKE CONTROL</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Trims back-torque on downshifts so the rear stays settled under braking. The difference between a bike that steps sideways and one that simply slows down.</p>
+                <span class="mono muted">SYSTEM / ENGINE BRAKE</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">04</span>
+              <span class="ecu-card__name">KQS</span>
+              <span class="ecu-card__sub mono">QUICK SHIFTER</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Full-throttle, clutchless upshifts. At 14,000 rpm the gap between gears becomes a blink — and the supercharger never has to start over.</p>
+                <span class="mono muted">SYSTEM / SHIFT</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">05</span>
+              <span class="ecu-card__name">ESD</span>
+              <span class="ecu-card__sub mono">STEERING DAMPER</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Electronically varies damping with speed and acceleration to fight headshake. At 300 km/h, it is doing more work than you are.</p>
+                <span class="mono muted">SYSTEM / DAMPING</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ecu-card" data-reveal>
+            <button class="ecu-card__btn" aria-expanded="false">
+              <span class="ecu-card__index mono">06</span>
+              <span class="ecu-card__name">ABS</span>
+              <span class="ecu-card__sub mono">ANTI-LOCK BRAKING</span>
+              <span class="ecu-card__state mono"><i></i>ON</span>
+              <svg class="ecu-card__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="ecu-card__body">
+              <div class="ecu-card__body-inner">
+                <p>Brembo radial monoblocks, managed by a track-aware ABS map. Enough intervention to keep the front alive — not enough to ruin your reference points.</p>
+                <span class="mono muted">SYSTEM / BRAKING</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== SPECS -->
+    <section class="section section--specs" id="specs" data-accent="orange">
+      <div class="wrap">
+        <div class="specs__layout">
+          <div class="specs__side">
+            <p class="eyebrow" data-reveal><span>(05)</span> SPECIFICATIONS</p>
+            <h2 class="display display--md" data-reveal>THE<br>NUMBERS.</h2>
+            <p data-reveal>Manufacturer and press figures. The H2R is a closed-course machine — no VIN, no plate, no argument.</p>
+            <div class="specs__meta" data-reveal>
+              <div><span class="mono">MODEL YEAR</span><span>2015 — PRESENT</span></div>
+              <div><span class="mono">MARKET</span><span>TRACK ONLY</span></div>
+              <div><span class="mono">PAINT</span><span>MIRROR COATED MATTE SPARK BLACK</span></div>
+            </div>
+          </div>
+
+          <div class="specs__panel" data-reveal>
+            <div class="tabs" role="tablist" aria-label="Specification categories">
+              <button class="tab is-active" role="tab" aria-selected="true" data-tab="engine">ENGINE</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="chassis">CHASSIS</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="dimensions">DIMENSIONS</button>
+              <span class="tabs__indicator" id="tabs-indicator"></span>
+            </div>
+            <div class="spec-table" id="spec-table" role="tabpanel"></div>
+            <div class="specs__foot mono">
+              <span>SOURCE: KAWASAKI / PRESS SPECIFICATIONS</span>
+              <span>FIGURES MAY VARY BY MODEL YEAR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== GALLERY -->
+    <section class="gallery" id="gallery" data-accent="pink">
+      <div class="gallery__sticky">
+        <div class="gallery__head wrap">
+          <p class="eyebrow"><span>(06)</span> DETAILS</p>
+          <div class="gallery__head-row">
+            <h2 class="display display--md">CLOSE<br>INSPECTION.</h2>
+            <div class="gallery__progress">
+              <span class="mono" id="gallery-count">01 / 04</span>
+              <div class="gallery__progress-bar"><i id="gallery-bar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery__viewport">
+          <div class="gallery__track" id="gallery-track">
+            <article class="gallery-card gallery-card--chrome">
+              <div class="gallery-card__art">
+                <div class="chrome-blob"></div>
+                <span class="outline-type">H2</span>
+                <span class="scanline"></span>
+              </div>
+              <div class="gallery-card__body">
+                <span class="mono">01 / FINISH</span>
+                <h3>MIRROR<br>COATED</h3>
+                <p>Black chrome paint, developed in-house. In the right light it stops looking like paint and starts looking like liquid metal.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card gallery-card--carbon">
+              <div class="gallery-card__art">
+                <div class="carbon-weave"></div>
+                <svg class="winglet-art" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                  <path d="M30 220 C110 150 210 110 340 104 C372 102 384 118 360 136 C270 196 170 232 44 244 C20 246 14 232 30 220Z" fill="#1a1f1a" stroke="#b6ff2e" stroke-opacity=".55"/>
+                  <path d="M70 206 C150 158 240 128 330 122" stroke="#b6ff2e" stroke-opacity=".35"/>
+                  <path d="M52 226 C130 180 220 150 300 142" stroke="#ffffff" stroke-opacity=".15"/>
+                </svg>
+                <span class="mono art-note">CARBON / 3K TWILL</span>
+              </div>
+              <div class="gallery-card__body">
+                <span class="mono">02 / AERO</span>
+                <h3>CARBON<br>WINGLETS</h3>
+                <p>Carbon-fibre aero blades. Built to pin the front end, calm the chassis and feed cooling air into the engine bay.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card gallery-card--power">
+              <div class="gallery-card__art">
+                <div class="power-rings" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <span class="giant-type">310</span>
+                <span class="unit-type mono">PS / 228 kW</span>
+              </div>
+              <div class="gallery-card__body">
+                <span class="mono">03 / OUTPUT</span>
+                <h3>310<br>PS</h3>
+                <p>14,000 rpm. 1.44 PS for every kilogram. A power-to-weight ratio that makes superbikes look undernourished.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card gallery-card--track">
+              <div class="gallery-card__art">
+                <div class="asphalt"></div>
+                <div class="checker"></div>
+                <span class="outline-type outline-type--sm">TRACK<br>ONLY</span>
+                <svg class="wheel-art" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+                  <circle cx="150" cy="150" r="118" stroke="#b6ff2e" stroke-opacity=".5" stroke-width="10"/>
+                  <circle cx="150" cy="150" r="92" stroke="#dedede" stroke-opacity=".25"/>
+                  <circle cx="150" cy="150" r="30" stroke="#b6ff2e" stroke-opacity=".7"/>
+                  <g stroke="#b6ff2e" stroke-opacity=".35">
+                    <path d="M150 58v184M78 104l144 92M78 196l144-92M58 150h184"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="gallery-card__body">
+                <span class="mono">04 / STATUS</span>
+                <h3>TRACK<br>ONLY</h3>
+                <p>No mirrors. No indicators. No apology. Slick-shod, closed-course and utterly uninterested in your commute.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="gallery__foot wrap mono">
+          <span>SCROLL TO ADVANCE — DETAIL STUDY</span>
+          <span>H2R / 2015 →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== SOUND -->
+    <section class="section section--sound" id="sound" data-accent="lime">
+      <div class="sound__bg" aria-hidden="true"><span>14,000</span></div>
+      <div class="wrap sound__inner">
+        <p class="eyebrow" data-reveal><span>(07)</span> THE SOUND</p>
+        <h2 class="display sound__title" data-reveal>HEAR IT<br>BEFORE<br>YOU SEE IT.</h2>
+        <p class="sound__copy" data-reveal>A supercharged inline-four at full chatter. Hold the button to rev — headphones recommended. The sound is synthesised live in your browser.</p>
+
+        <div class="rev" data-reveal>
+          <button class="rev__button" id="rev-button" aria-label="Hold to rev the engine">
+            <svg class="rev__ring" viewBox="0 0 260 260" aria-hidden="true">
+              <circle cx="130" cy="130" r="122" class="rev__track"/>
+              <circle cx="130" cy="130" r="122" class="rev__fill" id="rev-fill" pathLength="100"/>
+            </svg>
+            <span class="rev__inner">
+              <span class="rev__label mono">PRESS &amp; HOLD</span>
+              <span class="rev__action">REV</span>
+              <span class="rev__rpm"><span id="rev-rpm">0</span> RPM</span>
+            </span>
+          </button>
+          <div class="rev__side">
+            <div class="rev__readout">
+              <span class="mono">SUPERCHARGER</span>
+              <strong id="rev-whine">0.0<small>kHz</small></strong>
+            </div>
+            <div class="rev__readout">
+              <span class="mono">STATUS</span>
+              <strong class="rev__status" id="rev-status">STANDBY</strong>
+            </div>
+            <button class="sound-toggle mono" id="sound-toggle" aria-pressed="false">
+              <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span id="sound-toggle-label">SOUND ON</span>
+            </button>
+          </div>
+        </div>
+        <p class="sound__note mono" data-reveal>SYNTHESISED AUDIO — NOT A RECORDING OF THE H2R.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="footer__mark">H2<sup>R</sup></span>
+          <p class="mono">THE SUPERCHARGED<br>HYPERSPORT</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#top">Top</a>
+          <a href="#machine">Machine</a>
+          <a href="#power">Power</a>
+          <a href="#aero">Aero</a>
+          <a href="#specs">Specs</a>
+          <a href="#sound">Sound</a>
+        </nav>
+        <div class="footer__meta">
+          <span class="mono">DESIGN STUDY / 2026</span>
+          <span class="mono">BUILT WITH ANIME.JS + VITE</span>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">NINJA<span>H2R</span></div>
+
+      <div class="footer__bottom">
+        <p class="mono">INDEPENDENT FAN-MADE DESIGN STUDY. NOT AFFILIATED WITH KAWASAKI MOTORS. SPECIFICATIONS FROM MANUFACTURER / PRESS SOURCES. THE 400 KM/H FIGURE IS AN UNVERIFIED RECORD ATTEMPT. AIRFLOW AND AUDIO ARE SIMULATIONS.</p>
+        <p class="mono">DESIGN LANGUAGE STUDIED FROM <a href="https://animejs.com/" target="_blank" rel="noopener noreferrer">ANIMEJS.COM</a>. BIKE ILLUSTRATION IS ORIGINAL INLINE SVG.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
